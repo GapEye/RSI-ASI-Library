@@ -1,11 +1,11 @@
 # RSI–ASI research library
 
-A working library for small labs studying how to use models to improve other models. Round 1 covers 100 recent arXiv papers. The initial proof of concept fine-tunes a small coder on changes to neural-network architectures and measures whether the resulting code improves a trained decoder per GPU-hour.
+A working library for small labs studying how to use models to improve other models. Round 1 covers 100 recent arXiv papers. The first pilot tested a 1.5B coder on architecture repairs. Its verified adapters improved four-attempt success, while the first-attempt interval reached zero. The next proposed test evaluates the released checkpoints on 128 independently authored repairs before spending compute on target decoders. [Pilot results](https://github.com/GapEye/rsi-architecture-experiments/blob/361865d852a5295aa06f57dd576ec19358f1b76e/results/E1-results.md)
 
 | Start here | Contents |
 |---|---|
 | [Master research document](MASTER.md) | Cross-paper findings, the strongest comparators, and a result from each of the 100 papers |
-| [Experiments and compute budgets](EXPERIMENTS.md) | Four proposed experiments, matched controls, advancement criteria and a conditional B300 replication |
+| [Experiments and compute budgets](EXPERIMENTS.md) | Completed E0/E1, evaluation of the released checkpoints on new repairs, conditional E2 and E3, and criteria for B300 time |
 | [Hugging Face models and community methods](MODELS-AND-METHODS.md) | Seven checkpoint revisions, experimental roles, adapter recipes and efficiency trade-offs |
 | [GB10 setup](SETUP.md) and [attention patch task](lab/attention_patch/README.md) | Node-local runtime, verification instructions and an executable starter benchmark |
 | [Chinese-language research scan](sources/chinese-scan.md) | Original sources, English paraphrases and checks against primary papers |

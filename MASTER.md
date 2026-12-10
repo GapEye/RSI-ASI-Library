@@ -1,6 +1,8 @@
 # Using small language models to build better models
 
-**Round 1 · December 9, 2026 · 100 papers.** The first experiment to run is verifier-filtered fine-tuning of a 1.5B coder on small, executable changes to PyTorch decoders. There is direct evidence that 7B coders can learn to emit architecture diffs, and separate evidence that execution feedback can improve a 0.6B coder on a single consumer GPU. The untested intersection is whether a 1.5B coder learns to write *better decoder architectures* across unseen modules at a lower total cost. [Delta-Based NAS](papers/arch-x-delta-nas/analysis.md) · [Small-model verification RL](papers/code-small-rlvr/analysis.md)
+**Round 1 · December 9, 2026 · 100 papers.** The literature review motivated verifier-filtered fine-tuning of a 1.5B coder on small, executable changes to PyTorch decoders. There is direct evidence that 7B coders can learn to emit architecture diffs, and separate evidence that execution feedback can improve a 0.6B coder on a single consumer GPU. The untested intersection is whether a 1.5B coder learns to write *better decoder architectures* across unseen modules at a lower total cost. [Delta-Based NAS](papers/arch-x-delta-nas/analysis.md) · [Small-model verification RL](papers/code-small-rlvr/analysis.md)
+
+**Lab update · December 10, 2026.** On the pilot’s single-expression repairs, verified self-training improved greedy accuracy by 10.7 points over frozen, with a 95% paired interval of 0.0 to 25.5. The 128 final prompts contained 16 distinct repairs. Four sampled attempts improved by 12.5 points (interval 1.3 to 25.5). The revised plan tests the nine released adapters on fresh repair lineages before target-model search or a recursive training handoff. [Pilot report](https://github.com/GapEye/rsi-architecture-experiments/blob/361865d852a5295aa06f57dd576ec19358f1b76e/results/E1-results.md) · [Revised experiments](EXPERIMENTS.md)
 
 ## What determines the first experiment
 
