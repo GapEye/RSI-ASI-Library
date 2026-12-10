@@ -1,6 +1,6 @@
 # [RSIBench-Data: Benchmarking Data-Centric Research for Recursive Self-Improvement](https://arxiv.org/abs/2607.25886v1)
 
-Fanqing Meng, Lingxiao Du, Qiguang Chen et al., Evolvent AI and National University of Singapore. First posted 28 July 2026. Archived arXiv v1, 21 pages. [Local PDF](paper.pdf) · [arXiv record](https://arxiv.org/abs/2607.25886v1) · [Authors’ implementation](https://github.com/evolvent-ai/RSIBench-Data)
+Fanqing Meng, Lingxiao Du, Qiguang Chen et al., Evolvent AI and National University of Singapore. First posted 28 July 2026. Archived arXiv v1, 21 pages. [Versioned PDF](https://arxiv.org/pdf/2607.25886v1) · [arXiv record](https://arxiv.org/abs/2607.25886v1) · [Authors’ implementation](https://github.com/evolvent-ai/RSIBench-Data)
 
 **What the benchmark isolates.** Four frontier researcher agents each tackle six benchmarks. They inspect feedback and revise data generation, filtering and a bounded set of training settings. Each attempt trains a fresh LoRA adapter from the same Qwen3.5-35B-A3B-Base, with a shared SFT backend and an external Claude Opus 4.8 rollout model. The researchers choose one candidate checkpoint. What persists between attempts is the researcher’s evidence and data strategy. This differs from a learner inheriting its own weight update across generations. The nominal allowance per run is 16 h and $500 of Tinker usage. [§§3–4, pp. 5–7](https://arxiv.org/pdf/2607.25886v1#page=5)
 

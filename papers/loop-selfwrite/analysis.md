@@ -1,6 +1,6 @@
 # [Recursive Self-Editing](https://arxiv.org/abs/2611.29513v1)
 
-**Linghua Zhang and Yunhe Li.** First submitted November 22, 2026. Reviewed v1. [arXiv record](https://arxiv.org/abs/2611.29513v1) · [PDF](paper.pdf)
+**Linghua Zhang and Yunhe Li.** First submitted November 22, 2026. Reviewed v1. [arXiv record](https://arxiv.org/abs/2611.29513v1) · [Versioned PDF](https://arxiv.org/pdf/2611.29513v1)
 
 **What changed.** Qwen3.8-27B inspects its own successes, failures and activations on math problems, writes low-rank tensor edits, and inherits the best edit with positive paired improvement on a 500-problem selection set. Eight candidates compete per generation. A separate set of 500 problems measures transfer. Seven model replicas and a tool GPU supported the run (Algorithm 1, p. 7, Appendix B).
 

@@ -1,6 +1,6 @@
 # [Training LLM Agents to Automate LLM Post-Training with RSI-Dojo](https://arxiv.org/abs/2611.03698v2)
 
-**Shuzheng Gao and colleagues.** First submitted October 29, 2026. Reviewed v2, November 9. [arXiv record](https://arxiv.org/abs/2611.03698v2) · [PDF](paper.pdf) · [Project](https://shuzhenggao.github.io/rsidojo/) · [Training data](https://huggingface.co/datasets/szgao/RSI-Dojo)
+**Shuzheng Gao and colleagues.** First submitted October 29, 2026. Reviewed v2, November 9. [arXiv record](https://arxiv.org/abs/2611.03698v2) · [Versioned PDF](https://arxiv.org/pdf/2611.03698v2) · [Project](https://shuzhenggao.github.io/rsidojo/) · [Training data](https://huggingface.co/datasets/szgao/RSI-Dojo)
 
 **Training signal.** The authors constructed 281 executable training environments. They filtered frontier-model sessions for sound procedure and improvement of the target model. Splitting 324 retained sessions yielded 1,240 trajectories for supervised tuning (pp. 4–6). This is a two-model experiment. The scientist is trained to improve a separate target checkpoint.
 

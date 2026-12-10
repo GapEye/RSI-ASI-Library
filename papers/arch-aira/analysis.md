@@ -1,6 +1,6 @@
 # [Agentic Discovery of Neural Architectures: AIRA-Compose and AIRA-Design](https://arxiv.org/abs/2605.15871v2)
 
-Alberto Pepe, Chien-Yu Lin, Despoina Magka, Bilge Acun, Thomas Simon Foster, Yannan Nellie Wu, Anton Protopopov, Carole-Jean Wu and Yoram Bachrach. FAIR at Meta and Oxford. First submitted 15 May 2026. Reviewed v2, 7 October 2026. [arXiv record](https://arxiv.org/abs/2605.15871v2) · [Archived paper](paper.pdf) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+Alberto Pepe, Chien-Yu Lin, Despoina Magka, Bilge Acun, Thomas Simon Foster, Yannan Nellie Wu, Anton Protopopov, Carole-Jean Wu and Yoram Bachrach. FAIR at Meta and Oxford. First submitted 15 May 2026. Reviewed v2, 7 October 2026. [arXiv record](https://arxiv.org/abs/2605.15871v2) · [Archived paper](https://arxiv.org/pdf/2605.15871v2) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 **What changes.** AIRA-Compose searches the order of 16 primitives at small scale. The candidates are aggregated and their layouts stacked or stretched before pretraining larger models. AIRA-Design asks agents to implement modules or edit a training script. The authors evaluate the submitted artifact in an independent harness. Each search run has one H200, up to 24 hours and up to 500 steps. Larger pretraining uses 8 H200s at 350M and 16 at 1B/3B (§§2–5, pp. 4–8). [Benchmark framework](https://github.com/facebookresearch/airs-bench/)
 

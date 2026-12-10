@@ -1,2 +1,6 @@
 # Downloaded third-party manuscripts are stored locally.
 *.[pP][dD][fF]
+
+# Local interpreter caches.
+__pycache__/
+*.py[cod]

@@ -1,6 +1,6 @@
 # [CoEvo-RSI](https://arxiv.org/abs/2612.06756v1)
 
-**Junde Wu and colleagues.** First submitted December 4, 2026. Reviewed v1. [arXiv record](https://arxiv.org/abs/2612.06756v1) · [PDF](paper.pdf)
+**Junde Wu and colleagues.** First submitted December 4, 2026. Reviewed v1. [arXiv record](https://arxiv.org/abs/2612.06756v1) · [Versioned PDF](https://arxiv.org/pdf/2612.06756v1)
 
 **Design.** The authors alternate model post-training and changes to an agent’s execution harness. They allocate examples using evidence about which component could benefit. The main comparison spans 40 rounds with Qwen3.5-35B-A3B. Swapping the initial/final model and harness exposes the contribution of each component (Appendix R, Table 23, p. 39).
 

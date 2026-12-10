@@ -1,6 +1,6 @@
 # [Kernel Forge: An Agent Harness for LLM-based Generation and Optimization of CUDA Kernels](https://arxiv.org/abs/2607.24762v1)
 
-Joshua Brodsky, Dhravid Kumar, Savini Kashmira, Jayanaka Danatanarayana, Jason Mars, Krisztian Flautner and Lingjia Tang (University of Michigan). The arXiv history and PDF give June 2, 2026 as the submission date for v1, 11 pages. [Local PDF](paper.pdf) · [arXiv record](https://arxiv.org/abs/2607.24762v1) · [Authors’ implementation](https://github.com/TheJoshBrod/KernelForge)
+Joshua Brodsky, Dhravid Kumar, Savini Kashmira, Jayanaka Danatanarayana, Jason Mars, Krisztian Flautner and Lingjia Tang (University of Michigan). The arXiv history and PDF give June 2, 2026 as the submission date for v1, 11 pages. [Versioned PDF](https://arxiv.org/pdf/2607.24762v1) · [arXiv record](https://arxiv.org/abs/2607.24762v1) · [Authors’ implementation](https://github.com/TheJoshBrod/KernelForge)
 
 **Question.** How much does a successful model-code optimization help on GB10? The authors captured calls from four PyTorch workloads on one DGX Spark. Claude Opus 4.7 proposed CUDA implementations. A local harness compiled candidates, compared outputs with recorded eager results using operator-specific tolerances, and timed them. Monte Carlo tree search allocated up to 50 optimization iterations per kernel. Exported packages dispatch to faster validated candidates where the input configuration matches. The generator's weights stayed fixed. The outcome measured here is inference operator latency (pp. 5–7).
 

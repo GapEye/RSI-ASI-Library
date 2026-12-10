@@ -1,6 +1,6 @@
 # [Propose, Solve, Verify: Self-Play Through Formal Verification](https://arxiv.org/abs/2512.18160v1)
 
-Alex Wilf, Pranjal Aggarwal, Bryan Parno, Daniel Fried, Louis-Philippe Morency, Paul Pu Liang and Sean Welleck. First submitted December 20, 2025. The archived version is v1, 16 pages. [Local PDF](paper.pdf) · [arXiv record](https://arxiv.org/abs/2512.18160v1) · [Proceedings](https://proceedings.mlr.press/v306/wilf26a.html) · [Authors’ implementation](https://github.com/abwilf/psv)
+Alex Wilf, Pranjal Aggarwal, Bryan Parno, Daniel Fried, Louis-Philippe Morency, Paul Pu Liang and Sean Welleck. First submitted December 20, 2025. The archived version is v1, 16 pages. [Versioned PDF](https://arxiv.org/pdf/2512.18160v1) · [arXiv record](https://arxiv.org/abs/2512.18160v1) · [Proceedings](https://proceedings.mlr.press/v306/wilf26a.html) · [Authors’ implementation](https://github.com/abwilf/psv)
 
 **Question.** Can a small coder improve across rounds by creating new specifications at a difficulty its current solver can handle? Given Rust/Verus specifications, a Qwen2.5-Coder-3B-Instruct solver samples ten answers per problem. Verus checks the proofs, and the authors retain at most one verified answer per problem. Each round fits the solver from the original base on the latest verified data. The proposer adapts **in context** using examples labeled by solver success rate. Its weights stay fixed. The transfer experiment starts from 274 translated Dafny2Verus tasks (Algorithm 1, pp. 4–6).
 

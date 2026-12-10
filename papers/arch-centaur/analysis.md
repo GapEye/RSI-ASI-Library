@@ -1,6 +1,6 @@
 # [Can LLMs Beat Classical Hyperparameter Optimization Algorithms? A Study on autoresearch](https://arxiv.org/abs/2603.24647v5)
 
-Fabio Ferreira, Lucca Wobbe, Arjun Krishnakumar, Frank Hutter and Arber Zela. First submitted 25 March 2026. Reviewed v5, 17 April 2026. [arXiv record](https://arxiv.org/abs/2603.24647v5) · [Archived paper](paper.pdf) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Authors’ benchmark and results](https://github.com/ferreirafabio/autoresearch-automl)
+Fabio Ferreira, Lucca Wobbe, Arjun Krishnakumar, Frank Hutter and Arber Zela. First submitted 25 March 2026. Reviewed v5, 17 April 2026. [arXiv record](https://arxiv.org/abs/2603.24647v5) · [Archived paper](https://arxiv.org/pdf/2603.24647v5) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Authors’ benchmark and results](https://github.com/ferreirafabio/autoresearch-automl)
 
 **Question and method.** Does a small language model add value when classical search already optimizes a small LM? A trial trains a roughly 50M-parameter model for five minutes on an H200. Each method receives 24 cumulative training hours per seed across three seeds. Fourteen hyperparameters can be varied in the fixed space. Centaur gives the LLM the CMA-ES proposal, mean, step size, covariance and trial history on 30% of turns. CMA-ES updates from all evaluated trials (pp. 3–5, Algorithm 1).
 

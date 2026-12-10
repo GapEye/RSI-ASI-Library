@@ -1,6 +1,6 @@
 # [Tasklets](https://arxiv.org/abs/2611.27607v1)
 
-**Zayd M. K. Zuhri, Munachiso S. Nwadike, Kentaro Inui and Alham Fikri Aji.** First submitted November 20, 2026. Reviewed v1. [arXiv record](https://arxiv.org/abs/2611.27607v1) · [PDF](paper.pdf) · [Authors’ implementation](https://github.com/zaydzuhri/flame/tree/tasklets)
+**Zayd M. K. Zuhri, Munachiso S. Nwadike, Kentaro Inui and Alham Fikri Aji.** First submitted November 20, 2026. Reviewed v1. [arXiv record](https://arxiv.org/abs/2611.27607v1) · [Versioned PDF](https://arxiv.org/pdf/2611.27607v1) · [Authors’ implementation](https://github.com/zaydzuhri/flame/tree/tasklets)
 
 **Question.** Which computations can a sequence mixer learn under a small, controlled training budget? The authors compare 24 architectures on 16 synthetic tasks. They fit a model for each task, sweep three learning rates and select by validation loss. Figure 2 reports accuracy on 3,000 held-out examples per task. Most tasks require the entire answer sequence to match. Three use token-level accuracy (§4.2, p. 8).
 

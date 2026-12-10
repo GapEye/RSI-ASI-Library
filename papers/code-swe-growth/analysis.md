@@ -1,6 +1,6 @@
 # [SWE-growth: Teacher-Guided Adaptive Self-Play for Software Engineering Agents](https://arxiv.org/abs/2611.23876v1)
 
-Songshi Liang, Zixuan Huang, Mingxuan Song, Haoyu Tang, Shusheng Xu, Tongkai Yang, Zihe Wang and Rui Yan. First submitted November 18, 2026. The archived version is v1, 19 pages. [Local PDF](paper.pdf) · [arXiv record](https://arxiv.org/abs/2611.23876v1) · [Full methods and appendices](https://arxiv.org/html/2611.23876v1)
+Songshi Liang, Zixuan Huang, Mingxuan Song, Haoyu Tang, Shusheng Xu, Tongkai Yang, Zihe Wang and Rui Yan. First submitted November 18, 2026. The archived version is v1, 19 pages. [Versioned PDF](https://arxiv.org/pdf/2611.23876v1) · [arXiv record](https://arxiv.org/abs/2611.23876v1) · [Full methods and appendices](https://arxiv.org/html/2611.23876v1)
 
 **Question.** Which synthetic repair tasks still teach a changing student? Among 63 tasks, four student attempts each produced 47 all-fail and three all-pass groups. Those groups provide zero within-group reward contrast. A teacher solved nine of the 47 at least twice in four attempts (Table 1, p. 3). SWE-Growth uses verified demonstrations on such tasks, then resamples the student to find mixed-outcome tasks for group-relative policy optimization. Training started from 101 resolved issues in 92 repositories. The 30B-total, 3B-active Qwen3-Coder student received Kimi-K3 initialization trajectories. The principal frozen teacher was Qwen3.6-35B-A3B (pp. 4–6, 13).
 

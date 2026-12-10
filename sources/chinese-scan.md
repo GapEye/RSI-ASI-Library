@@ -20,3 +20,7 @@ Round 1, 9 December 2026, Pacific time. The paper window uses first arXiv submis
 ## Search trail
 
 Chinese queries combined 代码智能体, 自进化, 强化学习, 自博弈, 神经架构搜索, 注意力架构, 架构发现, 自主科研 and 递归自我改进. Follow-ups paired paper names with 上海交通大学, 上海创智学院, 阿里云, 上海人工智能实验室 and the Chinese names of relevant speakers. A separate pass restricted search to 1 November–9 December 2026 for late releases. We inspected public institutional pages, conference material, Chinese technical coverage, English arXiv records and author repositories. This is a targeted reading list for a small-hardware proof of concept. Web indexing of Chinese platforms, especially WeChat, is incomplete.
+
+## Training-method expansion
+
+A further search covered 低秩适配 (low-rank adaptation), 蒸馏 (distillation), 指令微调 (instruction tuning), 梯度信噪比 (gradient signal-to-noise ratio), and Verilog 数据筛选 (training-data selection). A 14 October announcement by the first author’s institution describes VeriSelector’s use of simulation and 109 structural features to preserve distinct circuit designs in a smaller corpus. The paper’s code-generation results and their variation by benchmark appear in the associated note. [Chinese institutional source](https://www.ntnc.edu.cn/2026/1014/c879a42903/page.htm) · [VeriSelector analysis](../papers/cn-x-verilog-diversity/analysis.md) · [20 additional paper findings](cn-index.md)

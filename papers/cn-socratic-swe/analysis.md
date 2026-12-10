@@ -1,6 +1,6 @@
 # [Socratic-SWE: Self-Evolving Coding Agents via Trace-Derived Agent Skills](https://arxiv.org/abs/2606.07412v1)
 
-Chuan Xiao, Zhengbo Jiao et al., Alibaba Group and Shanghai Jiao Tong University. First posted 5 June 2026. Archived arXiv v1, 21 pages. The arXiv record labels the paper under review. [Local PDF](paper.pdf) · [arXiv record](https://arxiv.org/abs/2606.07412v1)
+Chuan Xiao, Zhengbo Jiao et al., Alibaba Group and Shanghai Jiao Tong University. First posted 5 June 2026. Archived arXiv v1, 21 pages. The arXiv record labels the paper under review. [Versioned PDF](https://arxiv.org/pdf/2606.07412v1) · [arXiv record](https://arxiv.org/abs/2606.07412v1)
 
 **What recurs.** A Qwen3.5-9B solver attempts repository repairs. Its success and failure traces supply a catalog of skills that guides the next batch of generated practice tasks. The generator and solver share weights. The method checks candidate tasks by execution and rewards generator proposals according to alignment with gradients from a fixed, trusted validation set. The solver receives separate signals for full success, partial repair and regression avoidance. [§§3–4, pp. 4–7](https://arxiv.org/pdf/2606.07412v1#page=4)
 

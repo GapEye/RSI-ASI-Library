@@ -1,6 +1,6 @@
 # [ASI-Evolve: AI Accelerates AI](https://arxiv.org/abs/2603.29640v1)
 
-Weixian Xu et al., SJTU / SII / GAIR. First posted 31 March 2026. Archived arXiv v1, 19 pages. [Local PDF](paper.pdf) · [arXiv record](https://arxiv.org/abs/2603.29640v1) · [Authors’ code](https://github.com/GAIR-NLP/ASI-Evolve)
+Weixian Xu et al., SJTU / SII / GAIR. First posted 31 March 2026. Archived arXiv v1, 19 pages. [Versioned PDF](https://arxiv.org/pdf/2603.29640v1) · [arXiv record](https://arxiv.org/abs/2603.29640v1) · [Authors’ code](https://github.com/GAIR-NLP/ASI-Evolve)
 
 **Research question.** Can a coding agent propose runnable changes to a neural architecture, read training results, and make a better proposal in a later round? The agent retrieves literature-derived notes and past trials, writes a candidate attention layer, and analyzes the measurements. Each child model receives training. The evidence here concerns search over child architectures with accumulated external memory. The study provides no measured improvement in the weights of the proposer.
 

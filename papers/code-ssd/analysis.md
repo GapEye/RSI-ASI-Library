@@ -1,6 +1,6 @@
 # [Embarrassingly Simple Self-Distillation Improves Code Generation](https://arxiv.org/abs/2604.01193v2)
 
-Ruixiang Zhang, Richard He Bai, Huangjie Zheng, Navdeep Jaitly, Ronan Collobert and Yizhe Zhang (Apple). First submitted April 1, 2026. The archived version is v2, June 24, 2026, 37 pages. [Local PDF](paper.pdf) · [arXiv record](https://arxiv.org/abs/2604.01193v2) · [Authors’ implementation](https://github.com/apple-aiml-research/ml-ssd)
+Ruixiang Zhang, Richard He Bai, Huangjie Zheng, Navdeep Jaitly, Ronan Collobert and Yizhe Zhang (Apple). First submitted April 1, 2026. The archived version is v2, June 24, 2026, 37 pages. [Versioned PDF](https://arxiv.org/pdf/2604.01193v2) · [arXiv record](https://arxiv.org/abs/2604.01193v2) · [Authors’ implementation](https://github.com/apple-aiml-research/ml-ssd)
 
 **Question.** Can a coder improve by learning from its own ungraded solutions? The authors used roughly 10,168 deduplicated rSTARcoder contest prompts, drew one solution per prompt, removed empty responses and single-line stubs, and applied supervised fine-tuning. The change in sampling distribution supplies a learning signal. For Qwen3-4B-Instruct-2507 they generated at temperature 1.6, top-k 20 and top-p 0.8. Training used eight B200s, sequence length 65,536, global batch 32 and 2,500 updates for instruction models (pp. 3, 26–27).
 
