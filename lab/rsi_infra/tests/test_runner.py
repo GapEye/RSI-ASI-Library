@@ -59,7 +59,8 @@ class ExchangeTests(unittest.TestCase):
         tasks = suite.suite("optimize")
         by_prompt = {t.prompt: t.source for t in tasks.values()}
 
-        def fake(url, body, key):
+        def fake(url, body, key, timeout):
+            self.assertEqual(timeout, 7200)
             self.assertEqual(url, "http://localhost/v1/chat/completions")
             self.assertIsNone(key)
             self.assertEqual(set(body), {"stream", "max_tokens", "model", "messages"})
@@ -72,7 +73,7 @@ class ExchangeTests(unittest.TestCase):
             tmp = Path(tmp)
             args = SimpleNamespace(folder=tmp / "live", model="demo", mode=None, profile="standard",
                                    temperature=None, top_p=None, seed=None, max_tokens=1024,
-                                   token_field="max_tokens", track="optimize", jobs=2,
+                                   token_field="max_tokens", track="optimize", jobs=2, request_timeout=7200,
                                    base_url="http://localhost/v1", api_key_env=None, action="run")
             with patch.object(bench, "request_json", side_effect=fake):
                 bench.run(args, tasks)

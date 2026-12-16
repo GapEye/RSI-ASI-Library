@@ -42,6 +42,19 @@ python3 -m lab.rsi_infra replay "$D/thinking" --explain journal_replay
 
 The Capricorn profile requests DeepSeek-V4.1-Flash-1214, temperature 1, top-p 1, seed 1214 and a 16,384-token generation limit shared by reasoning and final code. High reasoning is the default. Adjust `--jobs` to the available request slots. Concurrency defaults to eight. A fixed seed is a request to the server and does not guarantee identical completions across engines.
 
+### Comparing token budgets
+
+The default HTTP read timeout is 1,200 seconds per request. Slow or heavily batched deployments may need more time to produce a long completion. For a matched budget comparison, keep the endpoint, model, prompts, sampling settings and number of workers fixed.
+
+```sh
+D=lab/rsi_infra/runs
+python3 -m lab.rsi_infra run "$D/high-16k" --mode high --max-tokens 16384
+python3 -m lab.rsi_infra run "$D/high-64k" --mode high --max-tokens 65536 --request-timeout 7200
+python3 -m lab.rsi_infra.budget "$D/high-16k" "$D/high-64k"
+```
+
+The budget report compares the two observed scores. It also takes the longer run alone and counts each answer exceeding the old cap as a truncation, which earns zero under the grading rules. Comparing that projection with the full longer run isolates the points that required extra tokens on the observed generations. Compare the projection with the actual short run to check for other differences. An identical seed cannot prove that the model generated the same hidden reasoning in both runs.
+
 ### Other chat models
 
 Use `--profile standard` for a Chat Completions endpoint. This sends a single user message, model ID, token limit and `stream=false`. It omits DeepSeek-specific fields. Seed, temperature, top-p and reasoning effort are sent only if specified. The endpoint should return a model ID, one choice, a finish reason and a string in `message.content`. Usage is optional. Change the token field with `--token-field max_completion_tokens` if needed.

@@ -48,13 +48,13 @@ def settings(args):
     return config
 
 
-def request_json(url, body=None, key=None):
+def request_json(url, body=None, key=None, timeout=1200):
     http = build_opener(ProxyHandler({}))
     request = Request(url, None if body is None else json.dumps(body).encode(),
                       {"Content-Type": "application/json"})
     if key:
         request.add_unredirected_header("Authorization", "Bearer " + key)
-    with http.open(request, timeout=1200) as response:
+    with http.open(request, timeout=timeout) as response:
         return json.load(response)
 
 
@@ -62,10 +62,11 @@ def messages(task):
     return [dict(role="user", content=task.prompt)]
 
 
-def collect(task, url, config, folder, key, strict):
+def collect(task, url, config, folder, key, strict, timeout):
     start = time.monotonic()
     stamp = utc()
-    response = request_json(url + "/chat/completions", dict(config, messages=messages(task)), key)
+    response = request_json(url + "/chat/completions", dict(config, messages=messages(task)),
+                            key, timeout=timeout)
     elapsed = round(time.monotonic() - start, 3)
     if len(response.get("choices", [])) != 1 or not response.get("model"):
         raise ValueError("missing or unexpected model/choice")
@@ -89,10 +90,14 @@ def start_run(args, tasks, config, profile, jobs):
     spec = dict(version=3, protocol=protocol(), selection=args.track, settings=config, profile=profile,
                 concurrency=jobs, started_utc=utc(), tasks=[t.spec() for t in tasks.values()],
                 python=sys.version.split()[0])
+    if profile != "offline":
+        spec["request_timeout_seconds"] = args.request_timeout
     save(args.folder / "manifest.json", spec)
 
 
 def run(args, tasks):
+    if args.request_timeout <= 0:
+        raise ValueError("--request-timeout must be positive")
     url = args.base_url.rstrip("/")
     config = settings(args)
     key = os.environ[args.api_key_env] if args.api_key_env else None
@@ -103,8 +108,10 @@ def run(args, tasks):
     start = time.monotonic()
     failed = []
     with ThreadPoolExecutor(args.jobs) as pool:
-        futures = {pool.submit(collect, t, url, config, args.folder, key, strict): t.slug
-                   for t in tasks.values()}
+        futures = {
+            pool.submit(collect, t, url, config, args.folder, key, strict, args.request_timeout): t.slug
+            for t in tasks.values()
+        }
         for f in as_completed(futures):
             if f.exception() is not None:
                 failed.append(futures[f])
@@ -214,6 +221,8 @@ def main():
     run_parser.add_argument("--api-key-env", help="name of an environment variable, never a key")
     run_parser.add_argument("--model", default=MODEL)
     run_parser.add_argument("--jobs", type=int, default=8)
+    run_parser.add_argument("--request-timeout", type=int, default=1200, metavar="SECONDS",
+                            help="HTTP read timeout for each completion (default 1200 seconds)")
     run_parser.add_argument("--token-field", choices=("max_tokens", "max_completion_tokens"),
                             default="max_tokens")
     run_parser.add_argument("--max-tokens", type=int, default=16384)
