@@ -88,7 +88,7 @@ Each response must contain a complete Python `solve(data)` function as raw sourc
 | Recovery packs | Bytes in required rack-distinct fragments | 77.19% |
 | **Mean** | | **76.42%** |
 
-A feasible plan can be much better than a zero, and a fully correct implementation can still benefit from better heuristics. Keep plan quality separate from exact pass rates. These tasks are designed to reveal differences near the high end. Saturation must be checked empirically for each new model family.
+In a [blind coding assistant trial](results/calibration/README.md), every plan was feasible. Average quality reached 91.47% and 17 of 80 plans reached the optimum. Keep plan quality separate from exact pass rates. These tasks are designed to reveal differences near the high end. Saturation must be checked empirically for each new model family.
 
 ### Isolation and audit
 

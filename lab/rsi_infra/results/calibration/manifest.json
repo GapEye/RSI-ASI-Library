@@ -1,0 +1,62 @@
+{
+  "version": 3,
+  "protocol": {
+    "grader": "47cc09fdbb26746998324f4126d7a7587f725ee5d9bfd55e705913323b055ca8",
+    "interpreter": "Python 3.14.4"
+  },
+  "selection": "optimize",
+  "settings": {
+    "model": "Codex blind calibration"
+  },
+  "profile": "offline",
+  "concurrency": null,
+  "started_utc": "2026-12-16T04:21:19.922+00:00",
+  "tasks": [
+    {
+      "domain": "communication",
+      "slug": "collective_routes",
+      "prompt_sha256": "5dbe5cde890a8145fce4a82991212ae88c0f902ceb3f160323aff671c09a7e0a",
+      "cases": 16,
+      "inputs_sha256": "5a435f11825aab5e52606e8a703465bb7df08f68e04b8082201654711e5a43e4",
+      "expected_sha256": "f8b519c907394980463982727954db849e5f8cd41037fa4b68c52c2da11f1804",
+      "validator_sha256": "1543d45c088494e5034240f4127ee7ac4b1c509c5cd3b09f117132e24606b165"
+    },
+    {
+      "domain": "diagnosis",
+      "slug": "probe_cover",
+      "prompt_sha256": "82288f61467d0191fc48ef1a3618c9e1e0ff7672146751ab2c527fad6b1f4b72",
+      "cases": 16,
+      "inputs_sha256": "b494db93fcd92836c9e7e500716462a3cfc870b318472d2eec26c98a375d73e1",
+      "expected_sha256": "f5525556158bcdc0820cb8c3ae44c10cd96c6452e1e78616d9805c6b801f715f",
+      "validator_sha256": "1052a0269fb3714e41152e5eb7389bfb3a8fad12839c2118afcd8c5633e0b41b"
+    },
+    {
+      "domain": "rl",
+      "slug": "rollout_placement",
+      "prompt_sha256": "dbc083c94bbd561c4a37e18102c8c06bd12ef4693bdd07e47473a2b9bf542414",
+      "cases": 16,
+      "inputs_sha256": "e9fdd46ffa4cb9899f571ad8307de91ca366e9dc5c207cc0e4eb5a75107def41",
+      "expected_sha256": "bd1cab21b186301d42b5c74b1067cdf96d6babfd0b76c793f5a47ba8258a6a08",
+      "validator_sha256": "3e3800eb588e237a64dbf3ed6279bb317acf25333556cc4bc17569874ea21249"
+    },
+    {
+      "domain": "harness",
+      "slug": "tool_makespan",
+      "prompt_sha256": "94170d55cc6c617d391cfd3f19a75cc2e97d2649465f2b275c4b4de453d05f76",
+      "cases": 16,
+      "inputs_sha256": "bac1f47fbbcf4e53e1c137a85d89d045dcc79121c40968547a6bc4db00e596d0",
+      "expected_sha256": "f76468403541756e0e539b534e1a40ff77b2c1728f18ebbfd9a79e9b9040a35f",
+      "validator_sha256": "25d581e92ba2211458083276bcd2ac05742e1ff8d30b1af307646bb9fdbcf146"
+    },
+    {
+      "domain": "storage",
+      "slug": "recovery_packs",
+      "prompt_sha256": "70e9f591f70349275811b14a6c4e8973e989f3180e415fd5235719300ceb5301",
+      "cases": 16,
+      "inputs_sha256": "b605f82e7f2c18159efdb373199aa212b0647bc7ad518196bdbc766ac761809e",
+      "expected_sha256": "2333b6fe41b3584377d0d268c316e53737f13c0ce52056a47ec5e61d33b7983d",
+      "validator_sha256": "e19e892d9f18e211bf64f07bde6506215ecf642133d1da0e99c6424aecbf5b55"
+    }
+  ],
+  "python": "3.14.4"
+}

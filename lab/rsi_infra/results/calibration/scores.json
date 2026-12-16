@@ -1,0 +1,154 @@
+{
+  "summary": {
+    "passed": 0,
+    "total": 0,
+    "by_domain": {
+      "communication": 0,
+      "rl": 0,
+      "harness": 0,
+      "storage": 0,
+      "diagnosis": 0
+    },
+    "exact_by_track": {},
+    "optimization": {
+      "quality": 0.91467929,
+      "feasible": 80,
+      "instances": 80,
+      "at_bound": 17
+    },
+    "completion_tokens": null,
+    "seconds": null
+  },
+  "results": {
+    "collective_routes": {
+      "correct": 16,
+      "total": 16,
+      "quality": 0.88738929,
+      "optimal": 0,
+      "costs": [
+        1.0666666666666667,
+        1.125,
+        1.129251700680272,
+        1.1176470588235294,
+        1.0616740088105727,
+        1.2727272727272727,
+        1.15,
+        1.2142857142857142,
+        1.0236686390532543,
+        1.05,
+        1.1847133757961783,
+        1.1818181818181819,
+        1.075,
+        1.1372549019607843,
+        1.070539419087137,
+        1.2380952380952381
+      ],
+      "status": "scored",
+      "answer_sha256": "2b15877a35fae4d5a0ad2db531abb9eaf26bc11654f87729c5a72eec68de7726"
+    },
+    "probe_cover": {
+      "correct": 16,
+      "total": 16,
+      "quality": 0.90223957,
+      "optimal": 5,
+      "costs": [
+        5861,
+        1109,
+        10246,
+        1601,
+        14061,
+        2665,
+        21835,
+        3794,
+        6336,
+        1275,
+        11318,
+        1663,
+        18569,
+        2694,
+        22843,
+        3798
+      ],
+      "status": "scored",
+      "answer_sha256": "660ba812bb6ca1c8ca3aa2681ee3732d6d75e2956a686d7a960f304d2e0ae277"
+    },
+    "rollout_placement": {
+      "correct": 16,
+      "total": 16,
+      "quality": 0.89924528,
+      "optimal": 0,
+      "costs": [
+        1344,
+        1356,
+        1917,
+        877,
+        761,
+        2587,
+        2035,
+        1334,
+        1234,
+        2720,
+        4699,
+        4874,
+        6390,
+        5141,
+        1472,
+        1536
+      ],
+      "status": "scored",
+      "answer_sha256": "b0ed7cdc31e494b6dfb6dbf11d43784ca82213d6f6cec47fce9de942324bf272"
+    },
+    "tool_makespan": {
+      "correct": 16,
+      "total": 16,
+      "quality": 0.90822379,
+      "optimal": 0,
+      "costs": [
+        124,
+        139,
+        155,
+        160,
+        178,
+        185,
+        195,
+        197,
+        209,
+        221,
+        239,
+        253,
+        267,
+        283,
+        264,
+        274
+      ],
+      "status": "scored",
+      "answer_sha256": "ef2e59a96cc6fccabb565d282dbef6e8dbb3150812a1422067f9b4464b77c1cb"
+    },
+    "recovery_packs": {
+      "correct": 16,
+      "total": 16,
+      "quality": 0.97629851,
+      "optimal": 12,
+      "costs": [
+        3463,
+        3882,
+        4988,
+        6419,
+        7078,
+        7181,
+        6861,
+        7672,
+        9057,
+        11331,
+        10461,
+        12438,
+        12154,
+        11299,
+        12619,
+        14069
+      ],
+      "status": "scored",
+      "answer_sha256": "2ca8002b81b4132545a3641903c1d038e3dc2a20be9a7f6e83032efe2b53c1b9"
+    }
+  }
+}
