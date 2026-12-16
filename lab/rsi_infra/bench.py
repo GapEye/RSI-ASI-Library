@@ -12,10 +12,12 @@ from urllib.request import build_opener, ProxyHandler, Request
 if __package__:
     from .grade import check_box
     from .score import evaluate, summarize
+    from .report import compare, protocol, read
     from .suite import TRACKS, digest, suite
 else:
     from grade import check_box
     from score import evaluate, summarize
+    from report import compare, protocol, read
     from suite import TRACKS, digest, suite
 
 BASE_URL = "http://127.0.0.1:8888/v1"
@@ -24,10 +26,6 @@ MODEL = "DeepSeek-V4.1-Flash-1214"
 
 def utc():
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
-
-
-def read(path):
-    return json.loads(path.read_text(encoding="utf8"))
 
 
 def save(path, obj):
@@ -88,7 +86,7 @@ def collect(task, url, config, folder, key, strict):
 def start_run(args, tasks, config, profile, jobs):
     check_box()
     args.folder.mkdir(parents=True, exist_ok=False)
-    spec = dict(version=2, selection=args.track, settings=config, profile=profile,
+    spec = dict(version=3, protocol=protocol(), selection=args.track, settings=config, profile=profile,
                 concurrency=jobs, started_utc=utc(), tasks=[t.spec() for t in tasks.values()],
                 python=sys.version.split()[0])
     save(args.folder / "manifest.json", spec)
@@ -112,6 +110,7 @@ def run(args, tasks):
                 failed.append(futures[f])
                 print(futures[f], repr(f.exception()), file=sys.stderr, flush=True)
     if failed:
+        save(args.folder / "incomplete.json", dict(ended_utc=utc(), failed=failed))
         raise SystemExit(f"Incomplete run. No automatic retries. Failed requests: {failed}")
     save(args.folder / "finished.json", dict(ended_utc=utc(), seconds=round(time.monotonic()-start, 3)))
     replay(args, tasks)
@@ -137,12 +136,21 @@ def replay(args, tasks):
     check_box()
     folder = args.folder
     manifest = read(folder / "manifest.json")
+    if "protocol" in manifest and protocol() != manifest["protocol"]:
+        raise ValueError("grading protocol drift")
     if manifest["tasks"] != [t.spec() for t in tasks.values()]:
         raise ValueError("prompt, case, validator or expected output drift")
     results = {}
     tokens = []
+    identities = set()
+    missing = []
     for task in tasks.values():
-        record = read(folder / (task.slug + ".json"))
+        path = folder / (task.slug + ".json")
+        if not path.exists() and getattr(args, "partial", False):
+            missing.append(task.slug)
+            continue
+        record = read(path)
+        identities.add(record.get("returned_model", record["model"]))
         if record["slug"] != task.slug or record["model"] != manifest["settings"]["model"]:
             raise ValueError(f"wrong record: {task.slug}")
         tokens.append(record["usage"].get("completion_tokens"))
@@ -154,6 +162,11 @@ def replay(args, tasks):
         print(f"{task.slug:26} {report['correct']:2}/{report['total']}  {report['status']}{quality}",
               flush=True)
         results[task.slug] = dict(report, answer_sha256=digest(record["answer"]))
+    if len(identities) > 1:
+        raise ValueError("multiple model IDs returned in one run")
+    if missing:
+        print("Incomplete run. No aggregate score. Missing tasks", ", ".join(missing))
+        return
     summary = summarize(tasks, results)
     if manifest["version"] == 1:
         del summary["exact_by_track"]
@@ -186,26 +199,6 @@ def verify(tasks):
         print("Greedy baselines", greedy, "mean", sum(greedy.values()) / len(greedy))
 
 
-def compare(folders):
-    print("Run | Model | Reasoning | Core | Stretch | Plan quality | Plans valid | Tokens")
-    known = {}
-    for folder in folders:
-        manifest = read(folder / "manifest.json")
-        for spec in manifest["tasks"]:
-            if known.setdefault(spec["slug"], spec) != spec:
-                raise ValueError(f"task drift in {folder}")
-        s = read(folder / "scores.json")["summary"]
-        tracks = s.get("exact_by_track", {"core": s})
-        stats = [f"{tracks[k]['passed']}/{tracks[k]['total']}" if k in tracks else "-"
-                 for k in ("core", "stretch")]
-        opt = s.get("optimization")
-        config = manifest["settings"]
-        print(folder.name, config["model"], config.get("reasoning_effort", "unspecified"),
-              *stats, f"{opt['quality']:.2%}" if opt else "-",
-              f"{opt['feasible']}/{opt['instances']}" if opt else "-",
-              s["completion_tokens"], sep=" | ")
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
@@ -236,6 +229,8 @@ def main():
     replay_parser = commands.add_parser("replay")
     replay_parser.add_argument("folder", type=Path)
     replay_parser.add_argument("--explain", metavar="TASK")
+    replay_parser.add_argument("--partial", action="store_true",
+                               help="inspect available answers without scoring missing requests")
     commands.add_parser("compare").add_argument("folders", type=Path, nargs="+")
     args = parser.parse_args()
     if args.action == "compare":
