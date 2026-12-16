@@ -1,0 +1,21 @@
+{
+  "slug": "fault_localization",
+  "started_utc": "2026-12-16T04:54:08.816+00:00",
+  "seconds": 847.258,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 399,
+    "completion_tokens": 17138,
+    "total_tokens": 17537,
+    "prompt_tokens_details": {
+      "cached_tokens": 398
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 16275
+    }
+  },
+  "reasoning_present": true,
+  "answer": "```python\ndef solve(data):\n    costs = data[\"costs\"]\n    passed = data[\"passed\"]\n    failed = data[\"failed\"]\n\n    n = len(costs)\n    m = len(failed)\n\n    forbidden = 0\n    for path in passed:\n        for device in path:\n            forbidden |= 1 << device\n\n    if m == 0:\n        return [0, 1, []]\n\n    full = (1 << m) - 1\n    device_masks = [0] * n\n\n    for j, path in enumerate(failed):\n        bit = 1 << j\n        for device in path:\n            if not (forbidden & (1 << device)):\n                device_masks[device] |= bit\n\n    union_mask = 0\n    for mask in device_masks:\n        union_mask |= mask\n\n    if union_mask != full:\n        return None\n\n    grouped = {}\n    for device, mask in enumerate(device_masks):\n        if mask == 0:\n            continue\n\n        cost = costs[device]\n        entry = grouped.get(mask)\n\n        if entry is None:\n            grouped[mask] = [cost, 1, 1 << device]\n        elif cost < entry[0]:\n            grouped[mask] = [cost, 1, 1 << device]\n        elif cost == entry[0]:\n            entry[1] += 1\n            entry[2] = 0\n\n    groups = [\n        (mask, value[0], value[1], value[2])\n        for mask, value in grouped.items()\n    ]\n\n    groups.sort(key=lambda item: (item[1], -item[0].bit_count()))\n\n    state_count = 1 << m\n    inf = 10 ** 18\n\n    dp = [inf] * state_count\n    ways = [0] * state_count\n    mandatory = [0] * state_count\n\n    dp[0] = 0\n    ways[0] = 1\n    active = [0]\n\n    smallest_seen_cost = None\n\n    for mask, cost, multiplicity, unique_bit in groups:\n        # If this mask is already coverable strictly more cheaply,\n        # this device group cannot occur in any optimal solution.\n        if smallest_seen_cost is not None and cost > smallest_seen_cost:\n            complement = full ^ mask\n            sub = complement\n            dominated = False\n\n            while True:\n                covered = mask | sub\n                if dp[covered] < cost:\n                    dominated = True\n                    break\n                if sub == 0:\n                    break\n                sub = (sub - 1) & complement\n\n            if dominated:\n                continue\n\n        if smallest_seen_cost is None or cost < smallest_seen_cost:\n            smallest_seen_cost = cost\n\n        old_active_count = len(active)\n\n        for idx in range(old_active_count):\n            state = active[idx]\n            new_state = state | mask\n\n            if new_state == state:\n                continue\n\n            new_cost = dp[state] + cost\n            current_full_cost = dp[full]\n\n            if new_cost > current_full_cost:\n                continue\n            if new_cost == current_full_cost and new_state != full:\n                continue\n\n            old_cost = dp[new_state]\n            candidate_ways = ways[state] * multiplicity\n            candidate_mandatory = mandatory[state] | unique_bit\n\n            if new_cost < old_cost:\n                if old_cost == inf:\n                    active.append(new_state)\n                dp[new_state] = new_cost\n                ways[new_state] = candidate_ways\n                mandatory[new_state] = candidate_mandatory\n            elif new_cost == old_cost:\n                ways[new_state] += candidate_ways\n                mandatory[new_state] &= candidate_mandatory\n\n    if dp[full] == inf:\n        return None\n\n    required_mask = mandatory[full]\n    required_devices = [\n        i for i in range(n) if required_mask & (1 << i)\n    ]\n\n    return [dp[full], ways[full], required_devices]\n```"
+}

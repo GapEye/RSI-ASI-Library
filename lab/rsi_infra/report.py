@@ -24,6 +24,19 @@ def read(path):
     return json.loads(path.read_text(encoding="utf8"))
 
 
+def effective_limit(folder, requested):
+    """Use an independently verified service cap when it is available."""
+    if type(requested) is not int or requested < 1:
+        raise ValueError("a recorded completion token budget is required")
+    evidence = folder / "serving.json"
+    if not evidence.is_file():
+        return requested
+    cap = read(evidence)["server_max_tokens"]
+    if type(cap) is not int or cap < 1:
+        raise ValueError(f"invalid server cap in {evidence}")
+    return min(requested, cap)
+
+
 @lru_cache
 def frozen():
     return suite("all")
@@ -103,6 +116,9 @@ def compare(folders):
               summary["completion_tokens"], sep=" | ")
     for folder, (config, _, profile), jobs, _, _ in rows:
         print(folder.name, profile, "concurrency", jobs, json.dumps(config, sort_keys=True))
+        if (folder / "serving.json").is_file():
+            limit = config.get("max_tokens", config.get("max_completion_tokens"))
+            print(folder.name, "effective completion limit", effective_limit(folder, limit))
     if any(set(row[3]) != set(rows[0][3]) for row in rows[1:]):
         print("Different task selections. Only compare shared sections. Token totals are unmatched.")
     if len(rows) == 2:

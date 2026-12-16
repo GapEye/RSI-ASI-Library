@@ -1,5 +1,6 @@
 """Check that a virtual short budget drops only submissions beyond the cap."""
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -7,6 +8,17 @@ from lab.rsi_infra import budget
 
 
 class BudgetTests(unittest.TestCase):
+    def test_effective_cap(self):
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            self.assertEqual(budget.effective_limit(root, 65536), 65536)
+            (root / "serving.json").write_text('{"server_max_tokens": 32768}')
+            self.assertEqual(budget.effective_limit(root, 65536), 32768)
+            self.assertEqual(budget.effective_limit(root, 16384), 16384)
+            (root / "serving.json").write_text('{"server_max_tokens": -1}')
+            with self.assertRaises(ValueError):
+                budget.effective_limit(root, 16384)
+
     def test_boundary(self):
         solved = dict(status="pass", correct=8, total=8)
         self.assertEqual(budget.impose_cap(solved, 16384, 16384), solved)

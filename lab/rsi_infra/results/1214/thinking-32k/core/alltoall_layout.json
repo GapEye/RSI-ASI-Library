@@ -1,0 +1,21 @@
+{
+  "slug": "alltoall_layout",
+  "started_utc": "2026-12-16T04:49:43.494+00:00",
+  "seconds": 32.038,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 409,
+    "completion_tokens": 755,
+    "total_tokens": 1164,
+    "prompt_tokens_details": {
+      "cached_tokens": 408
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 461
+    }
+  },
+  "reasoning_present": true,
+  "answer": "```python\ndef solve(data):\n    counts = data[\"counts\"]\n    widths = data[\"widths\"]\n    align = data[\"align\"]\n    n = len(counts)\n\n    result = []\n\n    for rank in range(n):\n        sends = [-1] * n\n        recvs = [-1] * n\n\n        send_end = 0\n        for peer in range(n):\n            if peer == rank:\n                continue\n            count = counts[rank][peer]\n            if count == 0:\n                continue\n            offset = ((send_end + align - 1) // align) * align\n            sends[peer] = offset\n            send_end = offset + count * widths[rank]\n\n        send_size = ((send_end + align - 1) // align) * align\n\n        recv_end = 0\n        for peer in range(n):\n            if peer == rank:\n                continue\n            count = counts[peer][rank]\n            if count == 0:\n                continue\n            offset = ((recv_end + align - 1) // align) * align\n            recvs[peer] = offset\n            recv_end = offset + count * widths[peer]\n\n        recv_size = ((recv_end + align - 1) // align) * align\n\n        result.append([send_size, recv_size, sends, recvs])\n\n    return result\n```"
+}

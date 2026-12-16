@@ -1,0 +1,21 @@
+{
+  "slug": "stall_attribution",
+  "started_utc": "2026-12-16T04:58:47.439+00:00",
+  "seconds": 235.277,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 468,
+    "completion_tokens": 4981,
+    "total_tokens": 5449,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4147
+    }
+  },
+  "reasoning_present": true,
+  "answer": "```python\nimport heapq\n\n\ndef solve(data):\n    if isinstance(data, dict):\n        finish = data[\"finish\"]\n        events = data.get(\"events\", [])\n        k = data.get(\"k\", data.get(\"num_kinds\"))\n    else:\n        # Supports [finish, events, k] or [finish, k, events].\n        if len(data) == 3:\n            first, second, third = data\n            if isinstance(third, int):\n                finish, events, k = first, second, third\n            elif isinstance(second, int):\n                finish, events, k = first, third, second\n            else:\n                finish, events, k = first, second, third\n        elif len(data) == 2:\n            finish, events = data\n            k = None\n        else:\n            raise ValueError(\"Invalid input\")\n\n    if k is None:\n        k = 0\n        for event in events:\n            if event[3] > k:\n                k = event[3]\n\n    n = len(finish)\n    durations = [[0] * (k + 1) for _ in range(n)]\n    per_rank_events = [[] for _ in range(n)]\n\n    for global_index, event in enumerate(events):\n        rank, start, end, kind, priority = event\n        if rank < 0 or rank >= n:\n            continue\n\n        clipped_start = max(start, 0)\n        clipped_end = min(end, finish[rank])\n\n        if clipped_start < clipped_end:\n            per_rank_events[rank].append(\n                (clipped_start, clipped_end, priority, global_index, kind)\n            )\n\n    for rank in range(n):\n        rank_events = per_rank_events[rank]\n\n        if not rank_events:\n            durations[rank][0] = finish[rank]\n            continue\n\n        rank_events.sort(key=lambda item: item[0])\n\n        coordinates = {0, finish[rank]}\n        for start, end, _, _, _ in rank_events:\n            coordinates.add(start)\n            coordinates.add(end)\n        coordinates = sorted(coordinates)\n\n        heap = []\n        event_index = 0\n        event_count = len(rank_events)\n\n        for coordinate_index in range(len(coordinates) - 1):\n            current = coordinates[coordinate_index]\n            following = coordinates[coordinate_index + 1]\n\n            while (\n                event_index < event_count\n                and rank_events[event_index][0] <= current\n            ):\n                start, end, priority, original_index, kind = rank_events[event_index]\n                heapq.heappush(\n                    heap,\n                    (-priority, -original_index, end, kind)\n                )\n                event_index += 1\n\n            while heap and heap[0][2] <= current:\n                heapq.heappop(heap)\n\n            if following > current:\n                attributed_kind = heap[0][3] if heap else 0\n                durations[rank][attributed_kind] += following - current\n\n    chosen_rank = max(range(n), key=lambda r: finish[r])\n\n    differences = []\n    for kind in range(k + 1):\n        values = sorted(durations[rank][kind] for rank in range(n))\n\n        if n % 2 == 1:\n            median = values[n // 2]\n        else:\n            middle_sum = values[n // 2 - 1] + values[n // 2]\n            if middle_sum % 2 == 0:\n                median = middle_sum // 2\n            else:\n                median = middle_sum / 2.0\n\n        differences.append(durations[chosen_rank][kind] - median)\n\n    best_kind = 0\n    for kind in range(1, k + 1):\n        if differences[kind] > differences[best_kind]:\n            best_kind = kind\n\n    return [chosen_rank, best_kind, differences]\n```"
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "fair_transfer_rates",
+  "started_utc": "2026-12-16T04:49:43.494+00:00",
+  "seconds": 719.343,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 404,
+    "completion_tokens": 12224,
+    "total_tokens": 12628,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 11524
+    }
+  },
+  "reasoning_present": true,
+  "answer": "```python\ndef solve(data):\n    capacity = data[\"capacity\"]\n    flows = data[\"flows\"]\n\n    n = len(flows)\n    if n == 0:\n        return []\n\n    m = len(capacity)\n    weights = [0] * n\n    caps = [0] * n\n    link_counts = [None] * n\n    link_speed = [0] * m\n    link_users = [[] for _ in range(m)]\n\n    for i, flow in enumerate(flows):\n        weight = int(flow[0])\n        cap = int(flow[1])\n        path = flow[2]\n\n        weights[i] = weight\n        caps[i] = cap\n\n        counts = {}\n        for link in path:\n            counts[link] = counts.get(link, 0) + 1\n\n        pairs = list(counts.items())\n        link_counts[i] = pairs\n\n        for link, multiplicity in pairs:\n            link_speed[link] += multiplicity * weight\n            link_users[link].append(i)\n\n    rates = [0.0] * n\n    remaining = [float(c) for c in capacity]\n    active = [True] * n\n    active_count = n\n\n    while active_count > 0:\n        dt = float(\"inf\")\n        event_kind = -1   # 0: flow cap, 1: saturated link\n        event_index = -1\n\n        for i in range(n):\n            if active[i]:\n                t = (caps[i] - rates[i]) / weights[i]\n                if t < 0.0:\n                    t = 0.0\n                if t < dt:\n                    dt = t\n                    event_kind = 0\n                    event_index = i\n\n        for link in range(m):\n            speed = link_speed[link]\n            if speed > 0:\n                rem = remaining[link]\n                if rem < 0.0:\n                    rem = 0.0\n                t = rem / speed\n                if t < dt:\n                    dt = t\n                    event_kind = 1\n                    event_index = link\n\n        if event_kind < 0:\n            break\n\n        for i in range(n):\n            if active[i]:\n                rate = rates[i] + weights[i] * dt\n                if rate > caps[i]:\n                    rate = float(caps[i])\n                rates[i] = rate\n\n        for link in range(m):\n            speed = link_speed[link]\n            if speed > 0:\n                rem = remaining[link] - speed * dt\n                if rem < 0.0:\n                    rem = 0.0\n                remaining[link] = rem\n\n        if event_kind == 0:\n            affected = [event_index] if active[event_index] else []\n        else:\n            affected = [\n                i for i in link_users[event_index]\n                if active[i]\n            ]\n\n        if not affected:\n            for i in range(n):\n                if active[i]:\n                    affected = [i]\n                    break\n\n        for i in affected:\n            if active[i]:\n                active[i] = False\n                active_count -= 1\n                weight = weights[i]\n                for link, multiplicity in link_counts[i]:\n                    link_speed[link] -= multiplicity * weight\n\n    return rates\n```"
+}

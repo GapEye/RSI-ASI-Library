@@ -1,0 +1,144 @@
+{
+  "summary": {
+    "passed": 19,
+    "total": 20,
+    "by_domain": {
+      "communication": 4,
+      "rl": 4,
+      "harness": 4,
+      "storage": 3,
+      "diagnosis": 4
+    },
+    "exact_by_track": {
+      "core": {
+        "passed": 19,
+        "total": 20
+      }
+    },
+    "completion_tokens": 150397,
+    "seconds": 1112.584
+  },
+  "results": {
+    "alltoall_layout": {
+      "correct": 27,
+      "total": 27,
+      "status": "pass",
+      "answer_sha256": "6b01faebd48f2a54834e20bde2a24828edd4855bd137fe2780067fb39071330d"
+    },
+    "fair_transfer_rates": {
+      "correct": 28,
+      "total": 28,
+      "status": "pass",
+      "answer_sha256": "a6b7cb84834d4c87970ee32df7f699e30d0d91ee72d08c5e75286a4691c4b016"
+    },
+    "crossbar_rounds": {
+      "correct": 29,
+      "total": 29,
+      "status": "pass",
+      "answer_sha256": "115f8513516d07af26bf2ae28978488f2c20c3aa95dd3bdc5515b749fe33609e"
+    },
+    "reservation_routing": {
+      "correct": 30,
+      "total": 30,
+      "status": "pass",
+      "answer_sha256": "f191968a196c72166a7bdbd9422329c220afdb33e21583d0d6e303a2d8e281bb"
+    },
+    "interleaved_gae": {
+      "correct": 28,
+      "total": 28,
+      "status": "pass",
+      "answer_sha256": "6dba6dd1aa2b4231ae3b2dc5615d3c693612a7edeaa2cf5fb0d2ac0e008e9eca"
+    },
+    "group_policy_loss": {
+      "correct": 28,
+      "total": 28,
+      "status": "pass",
+      "answer_sha256": "fdd4e641df2e613be84ce764246bf078c56155bfc75f47da35793a2c53bc6bfe"
+    },
+    "versioned_replay": {
+      "correct": 25,
+      "total": 25,
+      "status": "pass",
+      "answer_sha256": "325df10dacc6500705749c6e667d513a5afc83dc363e2843c2c187ba110283f1"
+    },
+    "rollout_partition": {
+      "correct": 31,
+      "total": 31,
+      "status": "pass",
+      "answer_sha256": "042c5069c0ad4f35f04997bd6477e550f7100c420ea76d6c571cea127b48a357"
+    },
+    "tool_reassembly": {
+      "correct": 36,
+      "total": 36,
+      "status": "pass",
+      "answer_sha256": "3b18e013d6b194750460a07694374fbedcc69a7f8354aca81559f0a1e75be9fb"
+    },
+    "context_budget": {
+      "correct": 31,
+      "total": 31,
+      "status": "pass",
+      "answer_sha256": "6feaca24ad91bc51fb0f3240fe83a69f66342e619073a65b539b4696a9448834"
+    },
+    "tool_dispatch": {
+      "correct": 35,
+      "total": 35,
+      "status": "pass",
+      "answer_sha256": "c88450637047d46357232a7b6223e3951f90e3164b4fc840186097c4589b90eb"
+    },
+    "route_overlap": {
+      "correct": 44,
+      "total": 44,
+      "status": "pass",
+      "answer_sha256": "195743d5351e4ee6e2b7c58c41e51426d087a2a232de319dba41ce3d380a550e"
+    },
+    "stripe_recovery": {
+      "correct": 44,
+      "total": 44,
+      "status": "pass",
+      "answer_sha256": "372bc8eb9f917047fad74bf53502c7f8393c372a0d5206bd1f7b57e61df4016b"
+    },
+    "journal_replay": {
+      "correct": 8,
+      "total": 34,
+      "status": "wrong answer",
+      "first_failure": 2,
+      "answer_sha256": "725a74d85c6a6df5f792898e8aabc93baf4790e7141bb5e5b707aa5e0f32004e"
+    },
+    "restore_plan": {
+      "correct": 31,
+      "total": 31,
+      "status": "pass",
+      "answer_sha256": "d76dd6de119e9f67b06995a4d7055ae4b0220c9b988a3e4326ca5dcfe5cbcd5d"
+    },
+    "snapshot_reads": {
+      "correct": 32,
+      "total": 32,
+      "status": "pass",
+      "answer_sha256": "7bacc6c264aeb026a20169cb891f9f1659f584b13a8f18914e264eedfff3840f"
+    },
+    "loss_incident": {
+      "correct": 29,
+      "total": 29,
+      "status": "pass",
+      "answer_sha256": "cac9ad49b58d9df89acc9a3fb520986074b6ad1b2a157da2e9e0b5d9f43221e6"
+    },
+    "fault_localization": {
+      "correct": 26,
+      "total": 26,
+      "status": "pass",
+      "answer_sha256": "b8a6b673736cc488e7cd71435b1edb963e9cb0c4fc5524e93a6544cdd190287a"
+    },
+    "clock_skew": {
+      "correct": 32,
+      "total": 32,
+      "status": "pass",
+      "answer_sha256": "029a85c90abba4277264ddece178f7d11ed61592c675c64d7362f60703e0536e"
+    },
+    "stall_attribution": {
+      "correct": 28,
+      "total": 28,
+      "status": "pass",
+      "answer_sha256": "e1485c64de71555219cb569feac21df00b5317958b751bda3fef52aba0de4da0"
+    }
+  }
+}

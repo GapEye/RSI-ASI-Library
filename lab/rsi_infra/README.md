@@ -53,6 +53,8 @@ python3 -m lab.rsi_infra run "$D/high-64k" --mode high --max-tokens 65536 --requ
 python3 -m lab.rsi_infra.budget "$D/high-16k" "$D/high-64k"
 ```
 
+Check the model server's output cap separately from its context length. A server can silently shorten requests. When verified, record the server limit as the positive integer `server_max_tokens` in `serving.json` at the run or combined directory being compared. Include the verification method. The budget tool uses the smaller of this value and the requested limit. Without the file it uses the requested limit.
+
 The budget report compares the two observed scores. It also takes the longer run alone and counts each answer exceeding the old cap as a truncation, which earns zero under the grading rules. Comparing that projection with the full longer run isolates the points that required extra tokens on the observed generations. Compare the projection with the actual short run to check for other differences. An identical seed cannot prove that the model generated the same hidden reasoning in both runs.
 
 ### Other chat models

@@ -1,0 +1,21 @@
+{
+  "slug": "journal_replay",
+  "started_utc": "2026-12-16T04:51:23.141+00:00",
+  "seconds": 58.569,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 440,
+    "completion_tokens": 1194,
+    "total_tokens": 1634,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 945
+    }
+  },
+  "reasoning_present": true,
+  "answer": "```python\ndef solve(data):\n    durable = []\n    buffer = []\n\n    for event in data:\n        kind = event[0]\n        if kind == \"flush\":\n            durable.extend(buffer)\n            buffer.clear()\n        elif kind == \"crash\":\n            buffer.clear()\n        else:\n            buffer.append(event)\n\n    store = {}\n    open_id = None\n    staged = {}\n    DELETE = object()\n\n    for record in durable:\n        kind = record[0]\n\n        if kind == \"begin\":\n            open_id = record[1]\n            staged.clear()\n            continue\n\n        if len(record) < 2 or record[1] != open_id:\n            continue\n\n        if kind == \"put\":\n            staged[record[2]] = record[3]\n        elif kind == \"erase\":\n            staged[record[2]] = DELETE\n        elif kind == \"commit\":\n            for key, value in staged.items():\n                if value is DELETE:\n                    store.pop(key, None)\n                else:\n                    store[key] = value\n            open_id = None\n            staged.clear()\n        elif kind == \"abort\":\n            open_id = None\n            staged.clear()\n\n    return store\n```"
+}

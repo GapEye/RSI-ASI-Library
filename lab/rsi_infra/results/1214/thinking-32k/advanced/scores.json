@@ -1,0 +1,171 @@
+{
+  "summary": {
+    "passed": 5,
+    "total": 5,
+    "by_domain": {
+      "communication": 1,
+      "rl": 1,
+      "harness": 1,
+      "storage": 1,
+      "diagnosis": 1
+    },
+    "exact_by_track": {
+      "stretch": {
+        "passed": 5,
+        "total": 5
+      }
+    },
+    "optimization": {
+      "quality": 0.67575405,
+      "feasible": 64,
+      "instances": 80,
+      "at_bound": 0
+    },
+    "completion_tokens": 187580,
+    "seconds": 1500.165
+  },
+  "results": {
+    "dynamic_parity": {
+      "correct": 22,
+      "total": 22,
+      "status": "pass",
+      "answer_sha256": "62195be5018b961e926f981d50a59307f21d5176aacbff330a6e3cee21743be9"
+    },
+    "router_impact": {
+      "correct": 22,
+      "total": 22,
+      "status": "pass",
+      "answer_sha256": "6595792b6914e2df5334ea382d2804b0605e9a19d0ab1e7fc3971dd91081a2df"
+    },
+    "rollout_diversity": {
+      "correct": 23,
+      "total": 23,
+      "status": "pass",
+      "answer_sha256": "6254736ab35dbf870d5106c87f477e90760f167b2d8e6a852d45d14bd602eb78"
+    },
+    "shared_motifs": {
+      "correct": 22,
+      "total": 22,
+      "status": "pass",
+      "answer_sha256": "8db38b49cf04b2b2f770e838433bae657ca14fe96e026835ab815e5e0599f8b7"
+    },
+    "singleton_bytes": {
+      "correct": 22,
+      "total": 22,
+      "status": "pass",
+      "answer_sha256": "124b9805657e63c02355a9648c08ed8ae97b8e7cfb07fac0a97e8674d22f7d91"
+    },
+    "collective_routes": {
+      "correct": 16,
+      "total": 16,
+      "quality": 0.83374059,
+      "optimal": 0,
+      "costs": [
+        1.1409395973154361,
+        1.2,
+        1.1867469879518073,
+        1.1891891891891893,
+        1.103305785123967,
+        1.4285714285714286,
+        1.2549019607843137,
+        1.288888888888889,
+        1.0545454545454545,
+        1.0612244897959184,
+        1.2921348314606742,
+        1.35,
+        1.12,
+        1.2,
+        1.1287128712871286,
+        1.3333333333333333
+      ],
+      "status": "scored",
+      "answer_sha256": "70d571f957845787d3c2c0a166f9c88d6d3748a153bd0490fc6986325d4d4db6"
+    },
+    "probe_cover": {
+      "correct": 16,
+      "total": 16,
+      "quality": 0.82266087,
+      "optimal": 0,
+      "costs": [
+        6514,
+        1158,
+        10861,
+        2066,
+        18383,
+        2726,
+        22706,
+        3894,
+        6885,
+        1312,
+        12406,
+        2200,
+        19937,
+        2798,
+        23109,
+        3934
+      ],
+      "status": "scored",
+      "answer_sha256": "4272f4b921cde0a91d641395cb0351bc2c8e6ecc1489338f008c86ce79bdf7bc"
+    },
+    "rollout_placement": {
+      "correct": 0,
+      "total": 16,
+      "quality": 0.0,
+      "optimal": 0,
+      "status": "finish=length",
+      "answer_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+    },
+    "tool_makespan": {
+      "correct": 16,
+      "total": 16,
+      "quality": 0.863923,
+      "optimal": 0,
+      "costs": [
+        126,
+        150,
+        159,
+        165,
+        186,
+        199,
+        210,
+        208,
+        220,
+        237,
+        259,
+        257,
+        274,
+        301,
+        274,
+        293
+      ],
+      "status": "scored",
+      "answer_sha256": "3ffcaeccb6aff8ca00f8b420269655ac481ceb1e947cf5c814893bb90d656262"
+    },
+    "recovery_packs": {
+      "correct": 16,
+      "total": 16,
+      "quality": 0.85844577,
+      "optimal": 0,
+      "costs": [
+        4133,
+        4408,
+        5518,
+        6989,
+        7516,
+        8254,
+        8004,
+        8958,
+        10794,
+        12006,
+        12269,
+        12617,
+        14155,
+        13354,
+        14569,
+        16797
+      ],
+      "status": "scored",
+      "answer_sha256": "3d92366d03a8d74491f5a3bd79918bf7e670eeb8df1d904816007a0d5d60082a"
+    }
+  }
+}

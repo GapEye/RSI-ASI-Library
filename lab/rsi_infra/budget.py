@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from .report import bundle, frozen, read
+from .report import bundle, effective_limit, frozen, read
 from .score import summarize
 
 
@@ -11,9 +11,7 @@ def load_run(root):
     (settings, model, profile), _, scores, summary = bundle(root)
     settings = settings.copy()
     field = "max_tokens" if "max_tokens" in settings else "max_completion_tokens"
-    limit = settings.pop(field, None)
-    if not isinstance(limit, int) or limit < 1:
-        raise ValueError("a recorded completion token budget is required")
+    limit = effective_limit(root, settings.pop(field, None))
     records = {}
     jobs = {}
     manifests = [root / "manifest.json"] if (root / "manifest.json").exists() else root.glob("*/manifest.json")
@@ -25,7 +23,9 @@ def load_run(root):
             n = r["usage"].get("completion_tokens")
             if type(n) is not int or not 0 <= n <= limit:
                 raise ValueError(f"missing or invalid token count for {slug}")
-            if (r["finish"] != "stop" and scores[slug]["status"] != "finish=" + r["finish"]):
+            status = scores[slug]["status"]
+            if ((r["finish"] == "stop" and status.startswith("finish=")) or
+                    (r["finish"] != "stop" and status != "finish=" + r["finish"])):
                 raise ValueError(f"inconsistent finish reason for {slug}")
             records[slug] = r
             jobs[slug] = manifest["concurrency"]

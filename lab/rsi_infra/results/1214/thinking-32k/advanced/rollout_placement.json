@@ -1,0 +1,21 @@
+{
+  "slug": "rollout_placement",
+  "started_utc": "2026-12-16T04:57:06.479+00:00",
+  "seconds": 1058.931,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 746,
+    "completion_tokens": 32768,
+    "total_tokens": 33514,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 32768
+    }
+  },
+  "reasoning_present": true,
+  "answer": ""
+}
