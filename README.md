@@ -7,6 +7,7 @@ A working library for small labs studying how to use models to improve other mod
 | [Master research document](MASTER.md) | Cross-paper findings, the strongest comparators, and a result from each of the 100 papers |
 | [Experiments and compute budgets](EXPERIMENTS.md) | Completed E0/E1, evaluation of the released checkpoints on new repairs, conditional E2 and E3, and criteria for B300 time |
 | [Hugging Face models and community methods](MODELS-AND-METHODS.md) | Seven checkpoint revisions, experimental roles, adapter recipes and efficiency trade-offs |
+| [RSI Infra coding benchmark](lab/rsi_infra/README.md) | Compare models on 25 exact programming tasks and five optimization problems spanning the five infrastructure areas described by DeepSeek |
 | [GB10 setup](SETUP.md) and [attention patch task](lab/attention_patch/README.md) | Node-local runtime, verification instructions and an executable starter benchmark |
 | [Chinese-language research scan](sources/chinese-scan.md) | Original sources, English paraphrases and checks against primary papers |
 | [Search record](sources/search.md) and [catalog](sources/catalog.tsv) | Search scope, inclusion decisions, paper versions, PDF URLs, page counts and SHA-256 checksums |
