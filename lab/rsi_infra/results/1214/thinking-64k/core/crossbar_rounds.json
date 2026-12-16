@@ -1,0 +1,21 @@
+{
+  "slug": "crossbar_rounds",
+  "started_utc": "2026-12-16T05:17:35.959+00:00",
+  "seconds": 674.931,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 352,
+    "completion_tokens": 12246,
+    "total_tokens": 12598,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 11470
+    }
+  },
+  "reasoning_present": true,
+  "answer": "```python\ndef solve(data):\n    n = len(data)\n    mat = [row[:] for row in data]\n    d = sum(mat[0]) if n else 0\n    if d == 0:\n        return []\n\n    full_mask = (1 << n) - 1\n    row_mask = [0] * n\n    col_mask = [0] * n\n\n    for i in range(n):\n        mask = 0\n        for j in range(n):\n            if mat[i][j] > 0:\n                mask |= 1 << j\n                col_mask[j] |= 1 << i\n        row_mask[i] = mask\n\n    match = [-1] * n\n    result = []\n\n    for _ in range(d):\n        inv = [-1] * n\n\n        for i in range(n):\n            c = match[i]\n            if c >= 0 and (row_mask[i] & (1 << c)) and inv[c] < 0:\n                inv[c] = i\n            else:\n                match[i] = -1\n\n        seen_mask = 0\n\n        def augment(r):\n            nonlocal seen_mask\n            while True:\n                candidates = row_mask[r] & ~seen_mask\n                if not candidates:\n                    return False\n                bit = candidates & -candidates\n                seen_mask |= bit\n                c = bit.bit_length() - 1\n                owner = inv[c]\n                if owner < 0 or augment(owner):\n                    inv[c] = r\n                    match[r] = c\n                    return True\n\n        for i in range(n):\n            if match[i] < 0:\n                seen_mask = 0\n                augment(i)\n\n        destinations = [0] * n\n        unused_columns = full_mask\n\n        for i in range(n):\n            reach = 1 << i\n            parent = [-1] * n\n            queue = [i]\n            head = 0\n            remaining_rows = full_mask ^ ((1 << i) - 1)\n\n            while head < len(queue):\n                x = queue[head]\n                head += 1\n                matched_col = match[x]\n                predecessors = (\n                    col_mask[matched_col] & remaining_rows & ~reach\n                )\n                while predecessors:\n                    bit = predecessors & -predecessors\n                    a = bit.bit_length() - 1\n                    reach |= bit\n                    parent[a] = x\n                    queue.append(a)\n                    predecessors ^= bit\n\n            candidates = row_mask[i] & unused_columns\n            chosen = -1\n            owner_of_chosen = -1\n\n            while candidates:\n                bit = candidates & -candidates\n                j = bit.bit_length() - 1\n                owner = inv[j]\n                if (reach >> owner) & 1:\n                    chosen = j\n                    owner_of_chosen = owner\n                    break\n                candidates ^= bit\n\n            destinations[i] = chosen\n\n            if owner_of_chosen != i:\n                cur = owner_of_chosen\n                while cur != i:\n                    nxt = parent[cur]\n                    col = match[nxt]\n                    match[cur] = col\n                    inv[col] = cur\n                    cur = nxt\n                match[i] = chosen\n                inv[chosen] = i\n\n            unused_columns &= ~(1 << chosen)\n\n        result.append(destinations)\n\n        for i, j in enumerate(destinations):\n            mat[i][j] -= 1\n            if mat[i][j] == 0:\n                row_mask[i] &= ~(1 << j)\n                col_mask[j] &= ~(1 << i)\n\n    return result\n```"
+}

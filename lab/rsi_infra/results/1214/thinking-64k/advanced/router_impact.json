@@ -1,0 +1,21 @@
+{
+  "slug": "router_impact",
+  "started_utc": "2026-12-16T05:17:37.423+00:00",
+  "seconds": 411.867,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 420,
+    "completion_tokens": 8707,
+    "total_tokens": 9127,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 7909
+    }
+  },
+  "reasoning_present": true,
+  "answer": "```python\ndef solve(data):\n    source = data[\"source\"]\n    demand = data[\"demand\"]\n    links = data[\"links\"]\n\n    n = len(demand)\n    adj = [[] for _ in range(n)]\n    for u, v in links:\n        adj[u].append(v)\n\n    # Iterative depth-first search, assigning DFS numbers from 1.\n    dfn = [0] * n\n    rev = [-1] * (n + 1)\n    parent = [0] * (n + 1)\n\n    dfn[source] = 1\n    rev[1] = source\n    count = 1\n\n    stack_vertices = [source]\n    stack_indices = [0]\n\n    while stack_vertices:\n        u = stack_vertices[-1]\n        i = stack_indices[-1]\n\n        if i < len(adj[u]):\n            v = adj[u][i]\n            stack_indices[-1] = i + 1\n            if dfn[v] == 0:\n                count += 1\n                dfn[v] = count\n                rev[count] = v\n                parent[count] = dfn[u]\n                stack_vertices.append(v)\n                stack_indices.append(0)\n        else:\n            stack_vertices.pop()\n            stack_indices.pop()\n\n    total = count\n\n    # Build predecessor lists in DFS-number space.\n    pred = [[] for _ in range(total + 1)]\n    for u in range(n):\n        du = dfn[u]\n        if du:\n            for v in adj[u]:\n                pred[dfn[v]].append(du)\n\n    # Lengauer-Tarjan immediate dominators.\n    semi = list(range(total + 1))\n    label = list(range(total + 1))\n    ancestor = [0] * (total + 1)\n    idom = [0] * (total + 1)\n    bucket = [[] for _ in range(total + 1)]\n\n    def evaluate(v):\n        if ancestor[v] == 0:\n            return label[v]\n\n        path = []\n        x = v\n        while ancestor[x] != 0 and ancestor[ancestor[x]] != 0:\n            path.append(x)\n            x = ancestor[x]\n\n        for y in reversed(path):\n            a = ancestor[y]\n            if semi[label[a]] < semi[label[y]]:\n                label[y] = label[a]\n            ancestor[y] = ancestor[a]\n\n        return label[v]\n\n    for w in range(total, 1, -1):\n        sw = semi[w]\n        for v in pred[w]:\n            u = evaluate(v)\n            su = semi[u]\n            if su < sw:\n                sw = su\n        semi[w] = sw\n\n        bucket[sw].append(w)\n\n        pw = parent[w]\n        ancestor[w] = pw\n\n        pending = bucket[pw]\n        for v in pending:\n            u = evaluate(v)\n            if semi[u] < semi[v]:\n                idom[v] = u\n            else:\n                idom[v] = pw\n        pending.clear()\n\n    for w in range(2, total + 1):\n        if idom[w] != semi[w]:\n            idom[w] = idom[idom[w]]\n\n    # Subtree demand sums in the dominator tree.\n    subtree_sum = [0] * (total + 1)\n    for i in range(1, total + 1):\n        subtree_sum[i] = demand[rev[i]]\n\n    for i in range(total, 1, -1):\n        subtree_sum[idom[i]] += subtree_sum[i]\n\n    result = [0] * n\n    for v in range(n):\n        d = dfn[v]\n        if d:\n            result[v] = subtree_sum[d]\n\n    return result\n```"
+}

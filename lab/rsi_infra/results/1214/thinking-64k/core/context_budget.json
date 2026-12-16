@@ -1,0 +1,21 @@
+{
+  "slug": "context_budget",
+  "started_utc": "2026-12-16T05:17:35.962+00:00",
+  "seconds": 872.006,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 338,
+    "completion_tokens": 15135,
+    "total_tokens": 15473,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 14271
+    }
+  },
+  "reasoning_present": true,
+  "answer": "```python\ndef solve(data):\n    budget = int(data[\"budget\"])\n    nodes = data[\"nodes\"]\n    n = len(nodes)\n\n    children = [[] for _ in range(n)]\n    roots = []\n    for i, node in enumerate(nodes):\n        parent = node[0]\n        if parent == -1:\n            roots.append(i)\n        else:\n            children[parent].append(i)\n\n    B = budget\n\n    def merge_optional(vals, masks, active, cvals, cmasks, cactive):\n        if not cactive:\n            return vals, masks, active\n\n        nvals = vals.copy()\n        nmasks = masks.copy()\n        nactive = active.copy()\n\n        for c1 in active:\n            u1 = vals[c1]\n            m1 = masks[c1]\n            max_c2 = B - c1\n            if max_c2 < 0:\n                continue\n\n            for c2 in cactive:\n                if c2 > max_c2:\n                    break\n\n                total = c1 + c2\n                cand_u = u1 + cvals[c2]\n                cand_m = m1 | cmasks[c2]\n                old_u = nvals[total]\n\n                if old_u is None:\n                    nvals[total] = cand_u\n                    nmasks[total] = cand_m\n                    nactive.append(total)\n                elif cand_u > old_u:\n                    nvals[total] = cand_u\n                    nmasks[total] = cand_m\n                elif cand_u == old_u:\n                    old_m = nmasks[total]\n                    diff = cand_m ^ old_m\n                    if diff:\n                        lowest_diff = diff & -diff\n                        if cand_m & lowest_diff:\n                            nmasks[total] = cand_m\n\n        nactive.sort()\n        return nvals, nmasks, nactive\n\n    node_vals = [None] * n\n    node_masks = [None] * n\n    node_active = [None] * n\n\n    for i in range(n - 1, -1, -1):\n        token = nodes[i][1]\n        utility = nodes[i][2]\n\n        vals = [None] * (B + 1)\n        masks = [0] * (B + 1)\n\n        if token > B:\n            node_vals[i] = vals\n            node_masks[i] = masks\n            node_active[i] = []\n            continue\n\n        vals[token] = utility\n        masks[token] = 1 << i\n        active = [token]\n\n        for child in children[i]:\n            if not node_active[child]:\n                continue\n            vals, masks, active = merge_optional(\n                vals,\n                masks,\n                active,\n                node_vals[child],\n                node_masks[child],\n                node_active[child],\n            )\n\n        node_vals[i] = vals\n        node_masks[i] = masks\n        node_active[i] = active\n\n    vals = [None] * (B + 1)\n    masks = [0] * (B + 1)\n    vals[0] = 0\n    masks[0] = 0\n    active = [0]\n\n    for root in roots:\n        if not node_active[root]:\n            continue\n        vals, masks, active = merge_optional(\n            vals,\n            masks,\n            active,\n            node_vals[root],\n            node_masks[root],\n            node_active[root],\n        )\n\n    best_utility = None\n    best_token = 0\n    best_mask = 0\n\n    for token in active:\n        utility = vals[token]\n        if (\n            best_utility is None\n            or utility > best_utility\n            or (utility == best_utility and token < best_token)\n        ):\n            best_utility = utility\n            best_token = token\n            best_mask = masks[token]\n\n    result = []\n    mask = best_mask\n    while mask:\n        lowest = mask & -mask\n        result.append(lowest.bit_length() - 1)\n        mask ^= lowest\n\n    return result\n```"
+}

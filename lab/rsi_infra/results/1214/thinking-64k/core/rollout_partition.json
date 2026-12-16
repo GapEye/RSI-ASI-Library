@@ -1,0 +1,21 @@
+{
+  "slug": "rollout_partition",
+  "started_utc": "2026-12-16T05:17:35.961+00:00",
+  "seconds": 920.88,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 447,
+    "completion_tokens": 18487,
+    "total_tokens": 18934,
+    "prompt_tokens_details": {
+      "cached_tokens": 446
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 17499
+    }
+  },
+  "reasoning_present": true,
+  "answer": "```python\nfrom bisect import bisect_right\nfrom operator import add\n\n\ndef solve(data):\n    lengths = data[\"lengths\"]\n    k = data[\"ranks\"]\n    q = data[\"quantum\"]\n    n = len(lengths)\n\n    padded = [((x + q - 1) // q) * q for x in lengths]\n\n    # costs[i][j] is the work for the segment [i, j).\n    costs = []\n    for i in range(n):\n        row = [0] * (n + 1)\n        max_pad = 0\n        max_pad_sq = 0\n        count = 0\n        for idx in range(i, n):\n            count += 1\n            p = padded[idx]\n            if p > max_pad:\n                max_pad = p\n                max_pad_sq = p * p\n            row[idx + 1] = count * max_pad_sq\n        costs.append(row)\n\n    max_single = 0\n    for p in padded:\n        v = p * p\n        if v > max_single:\n            max_single = v\n\n    def feasible(limit):\n        pos = 0\n        used = 0\n        while pos < n:\n            end = bisect_right(costs[pos], limit, pos + 1, n + 1) - 1\n            if end <= pos:\n                return False\n            used += 1\n            if used > k:\n                return False\n            pos = end\n        return True\n\n    # Find the smallest possible maximum work.\n    lo = max_single\n    hi = costs[0][n]\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if feasible(mid):\n            hi = mid\n        else:\n            lo = mid + 1\n    best_max = lo\n\n    # Largest valid endpoint for a segment starting at each position.\n    max_end = [\n        bisect_right(costs[i], best_max, i + 1, n + 1) - 1\n        for i in range(n)\n    ]\n\n    INF = 10 ** 30\n\n    # Suffix DP:\n    # dp[t][i] = minimum total work for partitioning [i, n) into t valid batches.\n    dps = [None] * (k + 1)\n    prev = [INF] * (n + 1)\n    prev[n] = 0\n    dps[0] = prev\n    prev_lo = n\n    prev_hi = n\n\n    for t in range(1, k + 1):\n        curr = [INF] * (n + 1)\n        max_i = n - t\n        curr_lo = max_i\n\n        for i in range(max_i, -1, -1):\n            start = i + 1\n            if prev_lo > start:\n                start = prev_lo\n\n            end = max_end[i]\n            if prev_hi < end:\n                end = prev_hi\n\n            if start > end:\n                break\n\n            row = costs[i]\n            length = end - start + 1\n\n            if length <= 12:\n                best = row[start] + prev[start]\n                for j in range(start + 1, end + 1):\n                    value = row[j] + prev[j]\n                    if value < best:\n                        best = value\n            else:\n                best = min(\n                    map(add, row[start:end + 1], prev[start:end + 1])\n                )\n\n            curr[i] = best\n            curr_lo = i\n\n        dps[t] = curr\n        prev = curr\n        prev_lo = curr_lo\n        prev_hi = max_i\n\n    total_work = dps[k][0]\n\n    # Reconstruct the lexicographically smallest optimal cut list.\n    cuts = []\n    pos = 0\n    remaining = k\n    target = total_work\n\n    while remaining > 1:\n        row = costs[pos]\n        upper = n - (remaining - 1)\n        if max_end[pos] < upper:\n            upper = max_end[pos]\n\n        chosen = -1\n        suffix_dp = dps[remaining - 1]\n\n        for j in range(pos + 1, upper + 1):\n            suffix_value = suffix_dp[j]\n            if suffix_value < INF and row[j] + suffix_value == target:\n                chosen = j\n                break\n\n        cuts.append(chosen)\n        target -= row[chosen]\n        pos = chosen\n        remaining -= 1\n\n    return [best_max, total_work, cuts]\n```"
+}

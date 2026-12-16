@@ -12,9 +12,11 @@ A repeatable Python coding benchmark for model-training infrastructure. Each mod
 
 This tests code generation for simulated infrastructure problems. It does not exercise real accelerator kernels, distributed deployments, multi-file repository changes, or a training loop in which a model improves itself.
 
-## First run
+## DeepSeek on four Sparks
 
-On the four-Spark deployment, DeepSeek-V4.1-Flash-1214 solved 21 of 25 exact tasks with thinking enabled and the same number with thinking disabled. The failures differed. Direct mode used 78.5% fewer completion tokens and delivered 32 feasible plans. High reasoning exhausted the token allowance on every optimization task. [Results, limits and all 60 responses](results/1214/README.md).
+With high reasoning and a 65,536-token cap, DeepSeek-V4.1-Flash-1214 solved 24 of 25 exact tasks and produced 80 feasible plans at 81.98% mean quality. At 16,384 tokens it solved 21 exact tasks and returned no planning programs. All eight interrupted responses recovered at 64K. Only rollout placement needed more than 32K. Total completion tokens rose 17.7% from 16K to 64K.
+
+[Matched 16K, 32K and 64K runs](results/1214/thinking-64k/README.md) · [Original direct and high-reasoning comparison](results/1214/README.md)
 
 ## Run from the repository root
 

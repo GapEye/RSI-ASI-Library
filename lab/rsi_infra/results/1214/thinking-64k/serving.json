@@ -1,0 +1,7 @@
+{
+  "server_max_tokens": 65536,
+  "evidence": "Verified --max-tokens 65536 in the live dsfront process arguments immediately before generation. The existing managed service was restarted with a temporary frontend override.",
+  "encoding": "1214",
+  "frontend_sha256": "162c05dd5497cb33916ec09894684f76096bc745143111f38758784385d3c81d",
+  "rank0_sha256": "30b866423cf1d587430164c3a124bd7a98539de9251bab72e0b97da7c69c6371"
+}

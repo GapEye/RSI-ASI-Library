@@ -2,6 +2,10 @@
 
 December 15, 2026 · [Benchmark and scoring rules](../../README.md)
 
+**[Follow-up at 32K and 64K](thinking-64k/README.md)** — With room to finish all eight truncated programs, high reasoning solved 24 of 25 exact tasks and produced 80 feasible plans at 81.98% mean quality. All 22 previously completed answers were unchanged.
+
+## Original 16K run
+
 **Both modes solved 21 of 25 exact coding tasks on the first attempt.** Direct mode used 78.5% fewer completion tokens. It is the better starting point on this deployment with this budget, especially when the caller needs executable code back. High reasoning still solved four exact tasks that direct mode missed. This was one sample per mode per task, so the difference in any one category is uncertain.
 
 | Mode | Core | Stretch | Exact pass@1 | Plan quality | Feasible plans | Completion tokens |
