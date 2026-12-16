@@ -1,0 +1,21 @@
+{
+  "slug": "group_policy_loss",
+  "started_utc": "2026-12-16T04:23:30.673+00:00",
+  "seconds": 27.109,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 498,
+    "completion_tokens": 727,
+    "total_tokens": 1225,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "reasoning_present": false,
+  "answer": "```python\nimport math\n\n\ndef solve(data):\n    epsilon = data.get(\"epsilon\")\n    samples = data.get(\"samples\", [])\n\n    if not samples:\n        return [0, 0]\n\n    # Group surviving samples by prompt_id, retaining only samples that have\n    # at least one trainable token (mask == 1).\n    groups = {}\n    total_trainable_tokens = 0\n    total_clipped_tokens = 0\n\n    low = 1.0 - epsilon\n    high = 1.0 + epsilon\n\n    prompt_order = []\n    for prompt_id, reward, tokens in samples:\n        trainable = []\n        for tok in tokens:\n            if tok[2] == 1:\n                new_lp, old_lp = tok[0], tok[1]\n                trainable.append((new_lp, old_lp))\n\n        if not trainable:\n            # Discard completely before doing any statistics.\n            continue\n\n        if prompt_id not in groups:\n            groups[prompt_id] = []\n            prompt_order.append(prompt_id)\n        groups[prompt_id].append((reward, trainable))\n\n    if not groups:\n        return [0, 0]\n\n    prompt_means = []\n\n    for prompt_id in prompt_order:\n        group = groups[prompt_id]\n        n = len(group)\n        rewards = [g[0] for g in group]\n\n        mean_reward = sum(rewards) / n\n        variance = sum((r - mean_reward) ** 2 for r in rewards) / n\n\n        if variance == 0.0:\n            # Constant rewards (including singleton groups): advantage is 0.\n            advantages = [0.0] * n\n        else:\n            std = math.sqrt(variance)\n            advantages = [(r - mean_reward) / std for r in rewards]\n\n        sample_means = []\n\n        for (reward, trainable), adv in zip(group, advantages):\n            token_surrogates_sum = 0.0\n            token_count = len(trainable)\n\n            for new_lp, old_lp in trainable:\n                diff = new_lp - old_lp\n                # Guard against overflow; log probs in [-20,0] so diff in [-20,20].\n                ratio = math.exp(diff)\n\n                if ratio < low:\n                    clamped = low\n                elif ratio > high:\n                    clamped = high\n                else:\n                    clamped = ratio\n\n                if ratio < low or ratio > high:\n                    total_clipped_tokens += 1\n\n                total_trainable_tokens += 1\n\n                surrogate_unclipped = ratio * adv\n                surrogate_clipped = clamped * adv\n                # min(r*A, c*A)\n                if surrogate_unclipped < surrogate_clipped:\n                    token_surrogates_sum += surrogate_unclipped\n                else:\n                    token_surrogates_sum += surrogate_clipped\n\n            sample_means.append(token_surrogates_sum / token_count)\n\n        prompt_means.append(sum(sample_means) / len(sample_means))\n\n    weighted_surrogate = sum(prompt_means) / len(prompt_means)\n    loss = -weighted_surrogate\n\n    clip_fraction = (\n        total_clipped_tokens / total_trainable_tokens\n        if total_trainable_tokens > 0\n        else 0.0\n    )\n\n    return [loss, clip_fraction]\n```"
+}

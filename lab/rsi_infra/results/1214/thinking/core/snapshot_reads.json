@@ -1,0 +1,20 @@
+{
+  "slug": "snapshot_reads",
+  "started_utc": "2026-12-16T04:08:40.271+00:00",
+  "seconds": 73.339,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 425,
+    "completion_tokens": 2092,
+    "total_tokens": 2517,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1811
+    }
+  },
+  "reasoning_present": true,
+  "answer": "```python\ndef solve(data):\n    versions = data[\"versions\"]\n    reads = data[\"reads\"]\n    results = []\n\n    for version, left, right in reads:\n        if left >= right:\n            results.append([])\n            continue\n\n        if version < 0:\n            results.append([[left, right, None]])\n            continue\n\n        chain = []\n        v = version\n        while v != -1:\n            op = versions[v]\n            chain.append(op)\n            v = op[0]\n\n        coordinates = {left, right}\n        for _, start, end, _ in chain:\n            if start < right and end > left:\n                coordinates.add(max(left, start))\n                coordinates.add(min(right, end))\n\n        points = sorted(coordinates)\n        runs = []\n\n        for i in range(len(points) - 1):\n            lo = points[i]\n            hi = points[i + 1]\n            if lo >= hi:\n                continue\n\n            label = None\n            for _, start, end, op_label in chain:\n                if start <= lo and hi <= end:\n                    label = op_label\n                    break\n\n            if runs and runs[-1][2] == label:\n                runs[-1][1] = hi\n            else:\n                runs.append([lo, hi, label])\n\n        results.append(runs)\n\n    return results\n```"
+}

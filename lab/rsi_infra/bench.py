@@ -225,7 +225,7 @@ def main():
     ingest_parser.add_argument("file", type=Path)
     ingest_parser.add_argument("--model", required=True)
     for sub in (export, verify_parser, run_parser, ingest_parser):
-        sub.add_argument("--track", choices=TRACKS, default="core" if sub == run_parser else "all")
+        sub.add_argument("--track", choices=TRACKS, default="all")
     replay_parser = commands.add_parser("replay")
     replay_parser.add_argument("folder", type=Path)
     replay_parser.add_argument("--explain", metavar="TASK")

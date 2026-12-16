@@ -1,0 +1,20 @@
+{
+  "slug": "versioned_replay",
+  "started_utc": "2026-12-16T04:06:48.072+00:00",
+  "seconds": 66.889,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 508,
+    "completion_tokens": 1746,
+    "total_tokens": 2254,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1335
+    }
+  },
+  "reasoning_present": true,
+  "answer": "```python\ndef solve(data):\n    capacity = data[\"capacity\"]\n    ops = data[\"ops\"]\n\n    slot_ticket = [-1] * capacity\n    slot_weight = [0] * capacity\n    bit = [0] * (capacity + 1)\n\n    next_ticket = 0\n    total_weight = 0\n    top_bit = 1 << (capacity.bit_length() - 1)\n    result = []\n\n    for op in ops:\n        kind = op[0]\n\n        if kind == 0:\n            w = op[1]\n            ticket = next_ticket\n            next_ticket += 1\n\n            slot = ticket % capacity\n            delta = w - slot_weight[slot]\n            slot_weight[slot] = w\n            slot_ticket[slot] = ticket\n            total_weight += delta\n\n            j = slot + 1\n            while j <= capacity:\n                bit[j] += delta\n                j += j & -j\n\n        elif kind == 1:\n            ticket = op[1]\n            w = op[2]\n            slot = ticket % capacity\n\n            if slot_ticket[slot] == ticket:\n                delta = w - slot_weight[slot]\n                slot_weight[slot] = w\n                total_weight += delta\n\n                j = slot + 1\n                while j <= capacity:\n                    bit[j] += delta\n                    j += j & -j\n\n        else:\n            u = op[1]\n\n            if total_weight == 0:\n                result.append(-1)\n                continue\n\n            target = (u % total_weight) + 1\n            idx = 0\n            step = top_bit\n\n            while step:\n                nxt = idx + step\n                if nxt <= capacity and bit[nxt] < target:\n                    target -= bit[nxt]\n                    idx = nxt\n                step >>= 1\n\n            result.append(slot_ticket[idx])\n\n    return result\n```"
+}

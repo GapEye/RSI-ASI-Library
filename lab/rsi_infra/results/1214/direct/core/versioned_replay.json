@@ -1,0 +1,21 @@
+{
+  "slug": "versioned_replay",
+  "started_utc": "2026-12-16T04:23:30.673+00:00",
+  "seconds": 19.22,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 482,
+    "completion_tokens": 541,
+    "total_tokens": 1023,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "reasoning_present": false,
+  "answer": "```python\ndef solve(data):\n    C = data[\"capacity\"]\n    ops = data[\"ops\"]\n\n    # Fenwick tree for physical slot weights\n    bit = [0] * (C + 1)\n\n    def bit_add(i, delta):\n        i += 1\n        while i <= C:\n            bit[i] += delta\n            i += i & -i\n\n    def bit_sum(i):\n        # sum of [0, i)\n        s = 0\n        while i > 0:\n            s += bit[i]\n            i -= i & -i\n        return s\n\n    def bit_prefix_from(x):\n        # find smallest index i such that prefix sum [0..i] > x\n        # standard BIT binary lifting\n        idx = 0\n        bitmask = 1 << (C.bit_length())\n        while bitmask:\n            nxt = idx + bitmask\n            if nxt <= C and bit[nxt] <= x:\n                idx = nxt\n                x -= bit[nxt]\n            bitmask >>= 1\n        return idx  # 0-based slot index\n\n    slot_ticket = [-1] * C\n    slot_weight = [0] * C\n    next_ticket = 0\n    total = 0\n    out = []\n\n    for op in ops:\n        kind = op[0]\n        if kind == 0:\n            w = op[1]\n            t = next_ticket\n            next_ticket += 1\n            slot = t % C\n            old_w = slot_weight[slot]\n            if old_w:\n                total -= old_w\n                bit_add(slot, -old_w)\n            slot_ticket[slot] = t\n            slot_weight[slot] = w\n            if w:\n                total += w\n                bit_add(slot, w)\n        elif kind == 1:\n            t = op[1]\n            w = op[2]\n            slot = t % C\n            if 0 <= t < next_ticket and slot_ticket[slot] == t:\n                old_w = slot_weight[slot]\n                if old_w != w:\n                    delta = w - old_w\n                    slot_weight[slot] = w\n                    total += delta\n                    bit_add(slot, delta)\n        else:\n            u = op[1]\n            if total == 0:\n                out.append(-1)\n            else:\n                x = u % total\n                slot = bit_prefix_from(x)\n                out.append(slot_ticket[slot])\n\n    return out\n```"
+}

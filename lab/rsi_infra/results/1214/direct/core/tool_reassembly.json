@@ -1,0 +1,21 @@
+{
+  "slug": "tool_reassembly",
+  "started_utc": "2026-12-16T04:23:30.674+00:00",
+  "seconds": 15.536,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 344,
+    "completion_tokens": 470,
+    "total_tokens": 814,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "reasoning_present": false,
+  "answer": "```python\ndef solve(data):\n    calls = {}\n    for call_id, offset, fragment, final in data:\n        entry = calls.setdefault(call_id, {\"pieces\": [], \"length\": None, \"conflict\": False})\n        if final:\n            declared = offset + len(fragment)\n            if entry[\"length\"] is None:\n                entry[\"length\"] = declared\n            elif entry[\"length\"] != declared:\n                entry[\"conflict\"] = True\n        if fragment:\n            entry[\"pieces\"].append((offset, fragment))\n\n    result = {}\n    for call_id, entry in calls.items():\n        if entry[\"conflict\"]:\n            result[call_id] = [\"conflict\"]\n            continue\n        length = entry[\"length\"]\n        pieces = entry[\"pieces\"]\n        if length is not None:\n            for offset, fragment in pieces:\n                if offset + len(fragment) > length:\n                    entry[\"conflict\"] = True\n                    break\n        if entry[\"conflict\"]:\n            result[call_id] = [\"conflict\"]\n            continue\n\n        if not pieces:\n            if length is None:\n                result[call_id] = [\"pending\"]\n            elif length == 0:\n                result[call_id] = [\"ready\", \"\"]\n            else:\n                result[call_id] = [\"pending\"]\n            continue\n\n        placed = []\n        for offset, fragment in pieces:\n            placed.append((offset, fragment))\n        placed.sort(key=lambda x: x[0])\n\n        chars = {}\n        conflict = False\n        for offset, fragment in placed:\n            for i, ch in enumerate(fragment):\n                pos = offset + i\n                if pos in chars:\n                    if chars[pos] != ch:\n                        conflict = True\n                        break\n                else:\n                    chars[pos] = ch\n            if conflict:\n                break\n\n        if conflict:\n            result[call_id] = [\"conflict\"]\n            continue\n\n        if length is None:\n            result[call_id] = [\"pending\"]\n            continue\n\n        if len(chars) == length:\n            result[call_id] = [\"ready\", \"\".join(chars[i] for i in range(length))]\n        else:\n            result[call_id] = [\"pending\"]\n\n    return result\n```"
+}

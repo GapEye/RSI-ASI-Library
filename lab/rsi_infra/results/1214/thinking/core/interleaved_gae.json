@@ -1,0 +1,20 @@
+{
+  "slug": "interleaved_gae",
+  "started_utc": "2026-12-16T04:06:48.071+00:00",
+  "seconds": 54.607,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 522,
+    "completion_tokens": 1346,
+    "total_tokens": 1868,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1134
+    }
+  },
+  "reasoning_present": true,
+  "answer": "```python\ndef solve(data):\n    gamma = data[\"gamma\"]\n    lam = data[\"lam\"]\n    steps = data[\"steps\"]\n\n    result = [None] * len(steps)\n    next_advantage = {}\n    decay = gamma * lam\n\n    for i in range(len(steps) - 1, -1, -1):\n        env, reward, value, next_value, duration, end = steps[i]\n\n        if env == -1:\n            continue\n\n        bootstrap = 0 if end == 1 else next_value\n        td_error = reward + (gamma ** duration) * bootstrap - value\n\n        if end == 0:\n            subsequent = next_advantage.get(env, 0)\n        else:\n            subsequent = 0\n\n        advantage = td_error + (decay ** duration) * subsequent\n        value_target = value + advantage\n\n        result[i] = [advantage, value_target]\n        next_advantage[env] = advantage\n\n    return result\n```"
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "clock_skew",
+  "started_utc": "2026-12-16T04:24:07.003+00:00",
+  "seconds": 33.579,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 369,
+    "completion_tokens": 989,
+    "total_tokens": 1358,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "reasoning_present": false,
+  "answer": "```python\ndef solve(data):\n    import collections\n\n    bounds = data[\"bounds\"]\n    messages = data.get(\"messages\", [])\n    n = len(bounds)\n\n    # Difference constraints:\n    # offset[v] - offset[u] <= r - s - lo\n    # offset[u] - offset[v] <= s + hi - r\n    # offset[i] <= bounds[i][1]\n    # -offset[i] <= -bounds[i][0]\n    adj = [[] for _ in range(n + 1)]\n    S = n  # super source\n\n    for i, (mn, mx) in enumerate(bounds):\n        adj[S].append((i, mx))\n        adj[i].append((S, -mn))\n\n    for msg in messages:\n        u, v, s, r, lo, hi = msg\n        adj[v].append((u, r - s - lo))\n        adj[u].append((v, s + hi - r))\n\n    INF = 10**30\n    # Bellman-Ford with SPFA for negative cycle detection and shortest paths.\n    dist = [0] * (n + 1)\n    count = [0] * (n + 1)\n    in_queue = [False] * (n + 1)\n    queue = collections.deque(range(n + 1))\n    for i in range(n + 1):\n        in_queue[i] = True\n\n    while queue:\n        u = queue.popleft()\n        in_queue[u] = False\n        du = dist[u]\n        for v, w in adj[u]:\n            nd = du + w\n            if dist[v] > nd:\n                dist[v] = nd\n                if not in_queue[v]:\n                    in_queue[v] = True\n                    count[v] += 1\n                    if count[v] > n:\n                        return None\n                    queue.append(v)\n\n    # dist[i] is the tightest upper bound on offset[i] - offset[S].\n    # Because S has edges to all nodes with constraints, and offsets are\n    # anchored by bounds, shortest path from S gives max feasible offset\n    # relative to a reference, but we need actual possible offset ranges.\n    #\n    # The system is: x[v] - x[u] <= w. With super source S having x[S]=0\n    # and edges S->i with bounds[i][1], i->S with -bounds[i][0].\n    # Shortest paths from S give upper bounds on x[i]. Lower bounds come\n    # from shortest paths to S, i.e., -dist_from_i_to_S. Since graph may\n    # have negative edges but no negative cycles, compute all-pairs\n    # shortest paths or use Johnson's algorithm with Bellman-Ford potentials.\n\n    # Use potentials to reweight edges nonnegative, then Dijkstra from each node.\n    import heapq\n\n    # dist computed above are potentials h[v] = shortest path from S.\n    h = dist\n\n    wadj = [[] for _ in range(n + 1)]\n    for u in range(n + 1):\n        for v, w in adj[u]:\n            wadj[u].append((v, w + h[u] - h[v]))\n\n    def dijkstra(src):\n        d = [INF] * (n + 1)\n        d[src] = 0\n        pq = [(0, src)]\n        while pq:\n            du, u = heapq.heappop(pq)\n            if du > d[u]:\n                continue\n            for v, w in wadj[u]:\n                nd = du + w\n                if nd < d[v]:\n                    d[v] = nd\n                    heapq.heappush(pq, (nd, v))\n        return d\n\n    # Shortest path from i to S in original weights:\n    # d'(i,S) = d_reweighted(i,S) - h[i] + h[S]\n    # Upper bound on x[i]: shortest path S->i = dist[i] - h[S] (h[S]=0)\n    # Lower bound: x[i] >= -shortest_path(i->S)\n    result = []\n    for i in range(n):\n        d_from_i = dijkstra(i)\n        # original distance i -> S\n        orig_i_S = d_from_i[S] - h[i] + h[S]\n        # Upper bound on x[i] is shortest path S -> i = h[i] - h[S]\n        ub = h[i] - h[S]\n        # Lower bound: x[i] >= -orig_i_S + x[S]; x[S]=0\n        lb = -orig_i_S\n        result.append([lb, ub])\n\n    return result\n```"
+}

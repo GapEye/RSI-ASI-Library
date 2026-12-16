@@ -1,0 +1,154 @@
+{
+  "summary": {
+    "passed": 3,
+    "total": 5,
+    "by_domain": {
+      "communication": 1,
+      "rl": 1,
+      "harness": 0,
+      "storage": 0,
+      "diagnosis": 1
+    },
+    "exact_by_track": {
+      "stretch": {
+        "passed": 3,
+        "total": 5
+      }
+    },
+    "optimization": {
+      "quality": 0.26126361,
+      "feasible": 32,
+      "instances": 80,
+      "at_bound": 0
+    },
+    "completion_tokens": 43704,
+    "seconds": 236.763
+  },
+  "results": {
+    "dynamic_parity": {
+      "correct": 22,
+      "total": 22,
+      "status": "pass",
+      "answer_sha256": "2170b9f178e576d2d4db0b68af53f2bc6e7ae01e224083ca9bd495a51ced7b2d"
+    },
+    "router_impact": {
+      "correct": 22,
+      "total": 22,
+      "status": "pass",
+      "answer_sha256": "198f5693f2fc182d00846297582ad3924ff4abefff48f9b833383f2f1d0b9726"
+    },
+    "rollout_diversity": {
+      "correct": 23,
+      "total": 23,
+      "status": "pass",
+      "answer_sha256": "c0bf5800f42a2e49451c22d195ca59c9745ea2680bb2c351b41f303f8da9fa4e"
+    },
+    "shared_motifs": {
+      "correct": 0,
+      "total": 22,
+      "status": "finish=length",
+      "answer_sha256": "fc6cc600a20d4a78b79ee5a0d79931d49def22f18c5a9da3d226450f6396f89b"
+    },
+    "singleton_bytes": {
+      "correct": 0,
+      "total": 22,
+      "status": "wrong answer",
+      "first_failure": 0,
+      "answer_sha256": "99a7b8c0743e993240f52a1eb44a6981ac1cf1c130047ac5eb75ba6ab9eb302a"
+    },
+    "collective_routes": {
+      "correct": 16,
+      "total": 16,
+      "quality": 0.76694465,
+      "optimal": 0,
+      "costs": [
+        1.1728395061728396,
+        1.3333333333333333,
+        1.2258064516129032,
+        1.3650793650793651,
+        1.1597938144329898,
+        1.6470588235294117,
+        1.3142857142857143,
+        1.4705882352941178,
+        1.0794701986754967,
+        1.196078431372549,
+        1.3603603603603605,
+        1.5,
+        1.174863387978142,
+        1.4090909090909092,
+        1.2222222222222223,
+        1.5
+      ],
+      "status": "scored",
+      "answer_sha256": "0ff2adfff0f46c9a98304d2748528b3a42b4cb69b080a7912880a73576834b36"
+    },
+    "probe_cover": {
+      "correct": 0,
+      "total": 16,
+      "quality": 0.0,
+      "optimal": 0,
+      "status": "exit 152",
+      "answer_sha256": "f98a26c5cd7e985a0abe31e0414d7d4dc95d3b3b441f4c96c6687a9d949db66f"
+    },
+    "rollout_placement": {
+      "correct": 16,
+      "total": 16,
+      "quality": 0.53937338,
+      "optimal": 0,
+      "costs": [
+        2615,
+        2070,
+        2700,
+        1427,
+        1225,
+        4563,
+        3111,
+        2060,
+        1887,
+        4997,
+        8418,
+        9075,
+        12370,
+        7396,
+        2610,
+        2767
+      ],
+      "status": "scored",
+      "answer_sha256": "d6f867af0ea1a38be6e40e3efd847fd39b1ff91047c688f195f66c669a80400a"
+    },
+    "tool_makespan": {
+      "correct": 0,
+      "total": 16,
+      "quality": 0.0,
+      "optimal": 0,
+      "costs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "status": "scored",
+      "answer_sha256": "54f85ad5dfcfcbd9f87d8a96e07329b63861c6042eeef0c58170949d079373db"
+    },
+    "recovery_packs": {
+      "correct": 0,
+      "total": 16,
+      "quality": 0.0,
+      "optimal": 0,
+      "status": "exit 152",
+      "answer_sha256": "4b5f237a633fde2322dc128a126048d390e6be22be3c95be6ffc9325f86960e1"
+    }
+  }
+}

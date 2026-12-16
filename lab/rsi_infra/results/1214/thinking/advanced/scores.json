@@ -1,0 +1,99 @@
+{
+  "summary": {
+    "passed": 4,
+    "total": 5,
+    "by_domain": {
+      "communication": 1,
+      "rl": 0,
+      "harness": 1,
+      "storage": 1,
+      "diagnosis": 1
+    },
+    "exact_by_track": {
+      "stretch": {
+        "passed": 4,
+        "total": 5
+      }
+    },
+    "optimization": {
+      "quality": 0.0,
+      "feasible": 0,
+      "instances": 80,
+      "at_bound": 0
+    },
+    "completion_tokens": 143371,
+    "seconds": 1118.328
+  },
+  "results": {
+    "dynamic_parity": {
+      "correct": 22,
+      "total": 22,
+      "status": "pass",
+      "answer_sha256": "62195be5018b961e926f981d50a59307f21d5176aacbff330a6e3cee21743be9"
+    },
+    "router_impact": {
+      "correct": 22,
+      "total": 22,
+      "status": "pass",
+      "answer_sha256": "6595792b6914e2df5334ea382d2804b0605e9a19d0ab1e7fc3971dd91081a2df"
+    },
+    "rollout_diversity": {
+      "correct": 0,
+      "total": 23,
+      "status": "finish=length",
+      "answer_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+    },
+    "shared_motifs": {
+      "correct": 22,
+      "total": 22,
+      "status": "pass",
+      "answer_sha256": "8db38b49cf04b2b2f770e838433bae657ca14fe96e026835ab815e5e0599f8b7"
+    },
+    "singleton_bytes": {
+      "correct": 22,
+      "total": 22,
+      "status": "pass",
+      "answer_sha256": "124b9805657e63c02355a9648c08ed8ae97b8e7cfb07fac0a97e8674d22f7d91"
+    },
+    "collective_routes": {
+      "correct": 0,
+      "total": 16,
+      "quality": 0.0,
+      "optimal": 0,
+      "status": "finish=length",
+      "answer_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+    },
+    "probe_cover": {
+      "correct": 0,
+      "total": 16,
+      "quality": 0.0,
+      "optimal": 0,
+      "status": "finish=length",
+      "answer_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+    },
+    "rollout_placement": {
+      "correct": 0,
+      "total": 16,
+      "quality": 0.0,
+      "optimal": 0,
+      "status": "finish=length",
+      "answer_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+    },
+    "tool_makespan": {
+      "correct": 0,
+      "total": 16,
+      "quality": 0.0,
+      "optimal": 0,
+      "status": "finish=length",
+      "answer_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+    },
+    "recovery_packs": {
+      "correct": 0,
+      "total": 16,
+      "quality": 0.0,
+      "optimal": 0,
+      "status": "finish=length",
+      "answer_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+    }
+  }
+}

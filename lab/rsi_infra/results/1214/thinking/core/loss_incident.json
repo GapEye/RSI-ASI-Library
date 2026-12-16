@@ -1,0 +1,20 @@
+{
+  "slug": "loss_incident",
+  "started_utc": "2026-12-16T04:08:45.522+00:00",
+  "seconds": 295.066,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 427,
+    "completion_tokens": 6615,
+    "total_tokens": 7042,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 5922
+    }
+  },
+  "reasoning_present": true,
+  "answer": "```python\ndef solve(data):\n    samples = data[\"samples\"]\n    modulus = data[\"modulus\"]\n    p = data[\"p\"]\n    q = data[\"q\"]\n\n    n = len(samples)\n    if n < 2:\n        return []\n\n    from bisect import bisect_left\n\n    best_duration = -1\n    best_start_time = 0\n    best_result = None\n\n    seg_start = 0\n    while seg_start < n:\n        epoch = samples[seg_start][1]\n        seg_end = seg_start + 1\n        while seg_end < n and samples[seg_end][1] == epoch:\n            seg_end += 1\n\n        k = seg_end - seg_start\n        if k >= 2:\n            times = [0] * k\n            prefix_sent = [0] * k\n            prefix_lost = [0] * k\n            weight = [0] * k\n\n            first = samples[seg_start]\n            times[0] = first[0]\n            prev_s = first[2]\n            prev_l = first[3]\n\n            for pos in range(1, k):\n                cur = samples[seg_start + pos]\n                times[pos] = cur[0]\n\n                ds = (cur[2] - prev_s) % modulus\n                dl = (cur[3] - prev_l) % modulus\n\n                prefix_sent[pos] = prefix_sent[pos - 1] + ds\n                prefix_lost[pos] = prefix_lost[pos - 1] + dl\n                weight[pos] = weight[pos - 1] + q * dl - p * ds\n\n                prev_s = cur[2]\n                prev_l = cur[3]\n\n            coords = sorted(set(weight))\n            ranks = [bisect_left(coords, value) + 1 for value in weight]\n            m = len(coords)\n\n            infinity = k + 1\n            tree = [infinity] * (m + 1)\n\n            add_ptr = 0\n            for j in range(1, k):\n                sent_j = prefix_sent[j]\n\n                while add_ptr < j and prefix_sent[add_ptr] < sent_j:\n                    value = add_ptr\n                    idx = ranks[add_ptr]\n                    while idx <= m:\n                        if value < tree[idx]:\n                            tree[idx] = value\n                        idx += idx & -idx\n                    add_ptr += 1\n\n                idx = ranks[j]\n                candidate = infinity\n                while idx > 0:\n                    if tree[idx] < candidate:\n                        candidate = tree[idx]\n                    idx -= idx & -idx\n\n                if candidate != infinity:\n                    duration = times[j] - times[candidate]\n                    start_time = times[candidate]\n\n                    if (\n                        best_result is None\n                        or duration > best_duration\n                        or (duration == best_duration and start_time < best_start_time)\n                    ):\n                        best_duration = duration\n                        best_start_time = start_time\n                        best_result = [\n                            start_time,\n                            times[j],\n                            prefix_sent[j] - prefix_sent[candidate],\n                            prefix_lost[j] - prefix_lost[candidate],\n                        ]\n\n        seg_start = seg_end\n\n    return best_result if best_result is not None else []\n```"
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "stall_attribution",
+  "started_utc": "2026-12-16T04:24:10.785+00:00",
+  "seconds": 29.493,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 442,
+    "completion_tokens": 984,
+    "total_tokens": 1426,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "reasoning_present": false,
+  "answer": "```python\nimport json\n\ndef solve(data):\n    finish = data[\"finish\"]\n    k = data[\"k\"]\n    events = data[\"events\"]\n    n = len(finish)\n\n    # Group events by rank, clipped to [0, finish[rank])\n    by_rank = [[] for _ in range(n)]\n    for idx, e in enumerate(events):\n        rank, start, end, kind, prio = e\n        if rank < 0 or rank >= n:\n            continue\n        f = finish[rank]\n        s = max(start, 0)\n        t = min(end, f)\n        if s >= t:\n            continue\n        by_rank[rank].append((s, t, prio, idx, kind))\n\n    # durations[rank][kind] for kinds 0..k\n    durations = [[0] * (k + 1) for _ in range(n)]\n\n    for r in range(n):\n        f = finish[r]\n        evs = by_rank[r]\n        if not evs:\n            durations[r][0] = f\n            continue\n        points = {0, f}\n        for s, t, prio, idx, kind in evs:\n            points.add(s)\n            points.add(t)\n        pts = sorted(points)\n        # Sweep: at each segment [pts[j], pts[j+1]), find active event with max priority, tie -> later idx\n        # Use sweep with heap of (-prio, -idx, kind, end)\n        # Sort starts by start\n        starts = sorted((s, t, prio, idx, kind) for s, t, prio, idx, kind in evs)\n        # Iterate through pts\n        heap = []\n        si = 0\n        m = len(starts)\n        for j in range(len(pts) - 1):\n            a = pts[j]\n            b = pts[j + 1]\n            if a >= b:\n                continue\n            # push all starts <= a (since intervals clipped, starts >= 0 and < f)\n            while si < m and starts[si][0] <= a:\n                s2, t2, p2, i2, k2 = starts[si]\n                if t2 > a:\n                    heap.append((-p2, -i2, k2, t2))\n                si += 1\n            # remove expired (t <= a)\n            heap = [h for h in heap if h[3] > a]\n            if heap:\n                # best is max priority, tie by max idx -> min (-p, -i) lexicographically\n                best = min(heap, key=lambda h: (h[0], h[1]))\n                kind = best[2]\n            else:\n                kind = 0\n            durations[r][kind] += b - a\n\n    # chosen rank: greatest finish, smallest index on ties\n    chosen = 0\n    for i in range(1, n):\n        if finish[i] > finish[chosen]:\n            chosen = i\n\n    # For each kind, compute median across all ranks including zeros\n    def median(vals):\n        s = sorted(vals)\n        m = len(s)\n        if m % 2 == 1:\n            return s[m // 2]\n        else:\n            return (s[m // 2 - 1] + s[m // 2]) / 2.0\n\n    diffs = []\n    for kd in range(k + 1):\n        col = [durations[r][kd] for r in range(n)]\n        med = median(col)\n        diff = durations[chosen][kd] - med\n        diffs.append(diff)\n\n    # kind with greatest difference, ties smallest ID\n    # Note: \"greatest difference\" — could be negative; use max by value, tie smallest kind\n    best_kind = 0\n    best_val = diffs[0]\n    for kd in range(1, k + 1):\n        if diffs[kd] > best_val:\n            best_val = diffs[kd]\n            best_kind = kd\n\n    # Return floats? Differences may be .5 for even n. Keep ints when possible? JSON serializable.\n    # Use floats or ints; checker tolerates floats. Convert to float only if needed.\n    out_diffs = []\n    for d in diffs:\n        if isinstance(d, float) and d.is_integer():\n            out_diffs.append(int(d))\n        else:\n            out_diffs.append(d)\n\n    return [chosen, best_kind, out_diffs]\n```"
+}

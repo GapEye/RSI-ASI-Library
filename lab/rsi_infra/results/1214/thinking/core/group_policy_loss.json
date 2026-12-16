@@ -1,0 +1,20 @@
+{
+  "slug": "group_policy_loss",
+  "started_utc": "2026-12-16T04:06:48.071+00:00",
+  "seconds": 78.621,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 524,
+    "completion_tokens": 2187,
+    "total_tokens": 2711,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1617
+    }
+  },
+  "reasoning_present": true,
+  "answer": "```python\nimport math\nfrom collections import defaultdict\n\n\ndef solve(data):\n    epsilon = float(data[\"epsilon\"])\n    lower = 1.0 - epsilon\n    upper = 1.0 + epsilon\n\n    groups = defaultdict(list)\n    total_trainable = 0\n    clipped_tokens = 0\n\n    for sample in data[\"samples\"]:\n        prompt_id = sample[0]\n        reward = sample[1]\n        tokens = sample[2]\n\n        ratios = []\n        for token in tokens:\n            if token[2] != 1:\n                continue\n\n            new_log_prob = token[0]\n            old_log_prob = token[1]\n            ratio = math.exp(new_log_prob - old_log_prob)\n            ratios.append(ratio)\n\n            if ratio < lower or ratio > upper:\n                clipped_tokens += 1\n\n        if not ratios:\n            continue\n\n        total_trainable += len(ratios)\n        groups[prompt_id].append((reward, ratios))\n\n    if total_trainable == 0:\n        return [0, 0]\n\n    prompt_means = []\n\n    for samples in groups.values():\n        count = len(samples)\n\n        if count == 1:\n            rewards = [samples[0][0]]\n            advantages = [0.0]\n        else:\n            rewards = [sample[0] for sample in samples]\n            reward_mean = math.fsum(rewards) / count\n            variance = math.fsum(\n                (reward - reward_mean) ** 2 for reward in rewards\n            ) / count\n\n            if variance == 0.0:\n                advantages = [0.0] * count\n            else:\n                std = math.sqrt(variance)\n                advantages = [\n                    (reward - reward_mean) / std for reward in rewards\n                ]\n\n        sample_means = []\n\n        for index, (_, ratios) in enumerate(samples):\n            advantage = advantages[index]\n            surrogate_sum = 0.0\n\n            for ratio in ratios:\n                if ratio < lower:\n                    clipped_ratio = lower\n                elif ratio > upper:\n                    clipped_ratio = upper\n                else:\n                    clipped_ratio = ratio\n\n                unclipped = ratio * advantage\n                clipped = clipped_ratio * advantage\n                surrogate_sum += (\n                    unclipped if unclipped < clipped else clipped\n                )\n\n            sample_means.append(surrogate_sum / len(ratios))\n\n        prompt_means.append(math.fsum(sample_means) / count)\n\n    objective = math.fsum(prompt_means) / len(prompt_means)\n    loss = -objective\n    clip_fraction = clipped_tokens / total_trainable\n\n    return [loss, clip_fraction]\n```"
+}

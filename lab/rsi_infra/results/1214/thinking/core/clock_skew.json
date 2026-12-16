@@ -1,0 +1,20 @@
+{
+  "slug": "clock_skew",
+  "started_utc": "2026-12-16T04:13:40.589+00:00",
+  "seconds": 537.943,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 395,
+    "completion_tokens": 12498,
+    "total_tokens": 12893,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 11525
+    }
+  },
+  "reasoning_present": true,
+  "answer": "```python\nfrom collections import deque\n\n\ndef solve(data):\n    if isinstance(data, dict):\n        bounds = data[\"bounds\"]\n        messages = data[\"messages\"]\n    else:\n        bounds, messages = data[0], data[1]\n\n    n = len(bounds)\n    N = n + 1  # Node 0 is the fixed zero reference.\n\n    edge_map = {}\n\n    def add_edge(u, v, w):\n        key = (u, v)\n        old = edge_map.get(key)\n        if old is None or w < old:\n            edge_map[key] = w\n\n    # Bounds: lower <= offset[i] <= upper.\n    for i, pair in enumerate(bounds):\n        lower, upper = pair\n        node = i + 1\n        add_edge(0, node, upper)\n        add_edge(node, 0, -lower)\n\n    # Message constraints:\n    # offset[v] - offset[u] <= r - s - lo\n    # offset[u] - offset[v] <= hi - r + s\n    for msg in messages:\n        u_in, v_in, s, r, lo, hi = msg\n        u = u_in + 1\n        v = v_in + 1\n        add_edge(u, v, r - s - lo)\n        add_edge(v, u, hi - r + s)\n\n    edges = [(u, v, w) for (u, v), w in edge_map.items()]\n    adj = [[] for _ in range(N)]\n    for u, v, w in edges:\n        adj[u].append((v, w))\n\n    INF = 10 ** 30\n    dist = [INF] * N\n    dist[0] = 0\n\n    # Capped SPFA to find shortest paths from the reference node and\n    # to detect negative cycles. Falls back to Bellman-Ford if needed.\n    depth = [0] * N\n    in_queue = [False] * N\n    queue = deque([0])\n    in_queue[0] = True\n\n    relax_ops = 0\n    limit = max(1000, 5 * len(edges))\n    fallback = False\n\n    while queue and not fallback:\n        u = queue.popleft()\n        in_queue[u] = False\n        du = dist[u]\n\n        for v, w in adj[u]:\n            nd = du + w\n            if nd < dist[v]:\n                dist[v] = nd\n                depth[v] = depth[u] + 1\n                relax_ops += 1\n\n                if depth[v] >= N:\n                    fallback = True\n                    break\n\n                if not in_queue[v]:\n                    in_queue[v] = True\n                    queue.append(v)\n\n                if relax_ops > limit:\n                    fallback = True\n                    break\n\n    if fallback:\n        # Bellman-Ford using the already obtained valid upper estimates.\n        for iteration in range(N):\n            changed = False\n            for u, v, w in edges:\n                du = dist[u]\n                if du != INF:\n                    nd = du + w\n                    if nd < dist[v]:\n                        dist[v] = nd\n                        changed = True\n            if not changed:\n                break\n        else:\n            return None\n\n    h = dist\n\n    # Reweight edges to nonnegative costs:\n    # w'(u,v) = w(u,v) + h[u] - h[v].\n    # Run Dijkstra from node 0 on the reversed graph.\n    reverse_adj = [[] for _ in range(N)]\n    for u, v, w in edges:\n        reweighted = w + h[u] - h[v]\n        reverse_adj[v].append((u, reweighted))\n\n    rev_dist = [INF] * N\n    rev_dist[0] = 0\n    used = [False] * N\n\n    for _ in range(N):\n        u = -1\n        best = INF\n        for i in range(N):\n            if not used[i] and rev_dist[i] < best:\n                best = rev_dist[i]\n                u = i\n\n        if u < 0:\n            break\n\n        used[u] = True\n        base = rev_dist[u]\n\n        for v, cost in reverse_adj[u]:\n            nd = base + cost\n            if nd < rev_dist[v]:\n                rev_dist[v] = nd\n\n    result = []\n    for i in range(1, N):\n        maximum = h[i]\n        minimum = h[i] - rev_dist[i]\n        result.append([minimum, maximum])\n\n    return result\n```"
+}

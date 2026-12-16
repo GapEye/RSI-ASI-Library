@@ -1,0 +1,20 @@
+{
+  "slug": "fault_localization",
+  "started_utc": "2026-12-16T04:09:53.611+00:00",
+  "seconds": 815.11,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 399,
+    "completion_tokens": 16384,
+    "total_tokens": 16783,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 16275
+    }
+  },
+  "reasoning_present": true,
+  "answer": "```python\ndef solve(data):\n    costs = data[\"costs\"]\n    passed = data[\"passed\"]\n    failed = data[\"failed\"]\n\n    n = len(costs)\n    m = len(failed)\n\n    forbidden = 0\n    for path in passed:\n        for device in path:\n            forbidden |= 1 << device\n\n    if m == 0:\n        return [0, 1, []]\n\n    full = (1 << m) - 1\n    device_masks = [0] * n"
+}

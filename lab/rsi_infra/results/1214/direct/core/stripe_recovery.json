@@ -1,0 +1,21 @@
+{
+  "slug": "stripe_recovery",
+  "started_utc": "2026-12-16T04:23:48.049+00:00",
+  "seconds": 18.954,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 314,
+    "completion_tokens": 499,
+    "total_tokens": 813,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "reasoning_present": false,
+  "answer": "```python\ndef solve(data):\n    n = data[\"n\"]\n    rows = data[\"rows\"]\n    p = 257\n\n    # Build augmented matrix over GF(p)\n    mat = []\n    for r in rows:\n        if len(r) >= n + 1:\n            mat.append([x % p for x in r[:n + 1]])\n\n    m = len(mat)\n    # Gaussian elimination\n    pivot_cols = []  # column index for each pivot row\n    row = 0\n    for col in range(n):\n        # find pivot\n        piv = -1\n        for i in range(row, m):\n            if mat[i][col] != 0:\n                piv = i\n                break\n        if piv == -1:\n            continue\n        mat[row], mat[piv] = mat[piv], mat[row]\n        inv = pow(mat[row][col], p - 2, p)\n        mat[row] = [(v * inv) % p for v in mat[row]]\n        for i in range(m):\n            if i != row and mat[i][col] != 0:\n                factor = mat[i][col]\n                mat[i] = [(mat[i][j] - factor * mat[row][j]) % p for j in range(n + 1)]\n        pivot_cols.append(col)\n        row += 1\n        if row == m:\n            break\n\n    # Check consistency: rows beyond pivot count must have all-zero coefficients but nonzero rhs\n    for i in range(row, m):\n        if all(mat[i][j] == 0 for j in range(n)) and mat[i][n] != 0:\n            return \"corrupt\"\n\n    # Determine which variables are uniquely determined\n    # A variable is unique in all solutions iff it's a pivot variable AND\n    # in its reduced row, all free variables have coefficient 0.\n    pivot_set = set(pivot_cols)\n    free_cols = [c for c in range(n) if c not in pivot_set]\n\n    result = [None] * n\n    for idx, col in enumerate(pivot_cols):\n        r = mat[idx]\n        # Check if all free variable coefficients are zero\n        if all(r[fc] == 0 for fc in free_cols):\n            result[col] = r[n] % p\n\n    return result\n```"
+}

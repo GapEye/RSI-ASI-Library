@@ -1,0 +1,111 @@
+{
+  "version": 3,
+  "protocol": {
+    "grader": "47cc09fdbb26746998324f4126d7a7587f725ee5d9bfd55e705913323b055ca8",
+    "interpreter": "Python 3.14.4"
+  },
+  "selection": "advanced",
+  "settings": {
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "stream": false,
+    "max_tokens": 16384,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "seed": 1214,
+    "reasoning_effort": "none",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "profile": "capricorn",
+  "concurrency": 6,
+  "started_utc": "2026-12-16T04:29:47.974+00:00",
+  "tasks": [
+    {
+      "domain": "communication",
+      "slug": "dynamic_parity",
+      "prompt_sha256": "fcb9b74edf7d60e3d7c5cce9e5205a31369f08cf4fbcf8c4567a93e2cc61f5f6",
+      "cases": 22,
+      "inputs_sha256": "f5b66cd8732da0569b21f8b46167dab617dfa2dae10bdc0d548a4e14575c98f8",
+      "expected_sha256": "ae0a06535b4be959c4d4bce15fd3cde040f0f6c09c2d51c939436c2bf7b9eec9"
+    },
+    {
+      "domain": "diagnosis",
+      "slug": "router_impact",
+      "prompt_sha256": "58555d7ca6e352bddb0ee567e3b90e0d2596233512111674952b4284980f5520",
+      "cases": 22,
+      "inputs_sha256": "35a3f1ec348dd4f1774a2937b338ec2dcca8cb28f9c95548f915cc9e2266db4c",
+      "expected_sha256": "8c59553072f5e2b5df2cbf0baf772f1d97299af39daba20dff8e5e0195a063f9"
+    },
+    {
+      "domain": "rl",
+      "slug": "rollout_diversity",
+      "prompt_sha256": "d4e747fa2cf8c816356fa07b0e639d9f205584fbea47240e863b172e574f19f8",
+      "cases": 23,
+      "inputs_sha256": "0bcbf807d5ff8386fd07b46cfae8cc907e5cc9dabd9b59e0960db283e9dc31ba",
+      "expected_sha256": "3526d49aca4dcad4830b93882c8b9c22d12e0742c5300f0d3d1fe063adabb3b5"
+    },
+    {
+      "domain": "harness",
+      "slug": "shared_motifs",
+      "prompt_sha256": "1961667022da76aca32a80128995443c9c619635e4049a6928f2be58dd6f66a1",
+      "cases": 22,
+      "inputs_sha256": "6352f52e871d0d1c87c7c682fbc91ad0134997192490d2876de06d2fb48b880e",
+      "expected_sha256": "a240d05469f0f73a6a4dc0587138ecd57051e23baacf24f2f5587ccc0b0ec81a"
+    },
+    {
+      "domain": "storage",
+      "slug": "singleton_bytes",
+      "prompt_sha256": "45d89c1ab80f6059bc65b9313752937e23c634f0f0f5183418be87b685c38a2a",
+      "cases": 22,
+      "inputs_sha256": "a2814aa1ae604074fce5d07336eb3bda5f4deac2ca787ec3ab4e120063d722cf",
+      "expected_sha256": "aaaa466b0c31b4cfa0185f7e5b4b71b8b0b2add0c89b2edc3de27fea2460aea0"
+    },
+    {
+      "domain": "communication",
+      "slug": "collective_routes",
+      "prompt_sha256": "5dbe5cde890a8145fce4a82991212ae88c0f902ceb3f160323aff671c09a7e0a",
+      "cases": 16,
+      "inputs_sha256": "5a435f11825aab5e52606e8a703465bb7df08f68e04b8082201654711e5a43e4",
+      "expected_sha256": "f8b519c907394980463982727954db849e5f8cd41037fa4b68c52c2da11f1804",
+      "validator_sha256": "1543d45c088494e5034240f4127ee7ac4b1c509c5cd3b09f117132e24606b165"
+    },
+    {
+      "domain": "diagnosis",
+      "slug": "probe_cover",
+      "prompt_sha256": "82288f61467d0191fc48ef1a3618c9e1e0ff7672146751ab2c527fad6b1f4b72",
+      "cases": 16,
+      "inputs_sha256": "b494db93fcd92836c9e7e500716462a3cfc870b318472d2eec26c98a375d73e1",
+      "expected_sha256": "f5525556158bcdc0820cb8c3ae44c10cd96c6452e1e78616d9805c6b801f715f",
+      "validator_sha256": "1052a0269fb3714e41152e5eb7389bfb3a8fad12839c2118afcd8c5633e0b41b"
+    },
+    {
+      "domain": "rl",
+      "slug": "rollout_placement",
+      "prompt_sha256": "dbc083c94bbd561c4a37e18102c8c06bd12ef4693bdd07e47473a2b9bf542414",
+      "cases": 16,
+      "inputs_sha256": "e9fdd46ffa4cb9899f571ad8307de91ca366e9dc5c207cc0e4eb5a75107def41",
+      "expected_sha256": "bd1cab21b186301d42b5c74b1067cdf96d6babfd0b76c793f5a47ba8258a6a08",
+      "validator_sha256": "3e3800eb588e237a64dbf3ed6279bb317acf25333556cc4bc17569874ea21249"
+    },
+    {
+      "domain": "harness",
+      "slug": "tool_makespan",
+      "prompt_sha256": "94170d55cc6c617d391cfd3f19a75cc2e97d2649465f2b275c4b4de453d05f76",
+      "cases": 16,
+      "inputs_sha256": "bac1f47fbbcf4e53e1c137a85d89d045dcc79121c40968547a6bc4db00e596d0",
+      "expected_sha256": "f76468403541756e0e539b534e1a40ff77b2c1728f18ebbfd9a79e9b9040a35f",
+      "validator_sha256": "25d581e92ba2211458083276bcd2ac05742e1ff8d30b1af307646bb9fdbcf146"
+    },
+    {
+      "domain": "storage",
+      "slug": "recovery_packs",
+      "prompt_sha256": "70e9f591f70349275811b14a6c4e8973e989f3180e415fd5235719300ceb5301",
+      "cases": 16,
+      "inputs_sha256": "b605f82e7f2c18159efdb373199aa212b0647bc7ad518196bdbc766ac761809e",
+      "expected_sha256": "2333b6fe41b3584377d0d268c316e53737f13c0ce52056a47ec5e61d33b7983d",
+      "validator_sha256": "e19e892d9f18e211bf64f07bde6506215ecf642133d1da0e99c6424aecbf5b55"
+    }
+  ],
+  "python": "3.14.4"
+}

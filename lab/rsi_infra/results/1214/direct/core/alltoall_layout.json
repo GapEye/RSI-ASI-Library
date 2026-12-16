@@ -1,0 +1,21 @@
+{
+  "slug": "alltoall_layout",
+  "started_utc": "2026-12-16T04:23:30.669+00:00",
+  "seconds": 11.649,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 383,
+    "completion_tokens": 357,
+    "total_tokens": 740,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "reasoning_present": false,
+  "answer": "```python\ndef solve(data):\n    counts = data[\"counts\"]\n    widths = data[\"widths\"]\n    align = data[\"align\"]\n    n = len(counts)\n    \n    result = []\n    for r in range(n):\n        # Send buffer for rank r: destination j\n        send_offsets = [-1] * n\n        send_end = 0\n        for j in range(n):\n            if j == r:\n                continue\n            c = counts[r][j]\n            if c == 0:\n                continue\n            # align up\n            if send_end % align:\n                send_end += align - (send_end % align)\n            send_offsets[j] = send_end\n            send_end += c * widths[r]\n        send_size = send_end\n        if send_size % align:\n            send_size += align - (send_size % align)\n        \n        # Recv buffer for rank r: source i\n        recv_offsets = [-1] * n\n        recv_end = 0\n        for i in range(n):\n            if i == r:\n                continue\n            c = counts[i][r]\n            if c == 0:\n                continue\n            if recv_end % align:\n                recv_end += align - (recv_end % align)\n            recv_offsets[i] = recv_end\n            recv_end += c * widths[i]\n        recv_size = recv_end\n        if recv_size % align:\n            recv_size += align - (recv_size % align)\n        \n        result.append([send_size, recv_size, send_offsets, recv_offsets])\n    \n    return result\n```"
+}

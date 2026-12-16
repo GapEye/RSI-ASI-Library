@@ -1,0 +1,21 @@
+{
+  "slug": "crossbar_rounds",
+  "started_utc": "2026-12-16T04:23:30.671+00:00",
+  "seconds": 34.865,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 326,
+    "completion_tokens": 767,
+    "total_tokens": 1093,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "reasoning_present": false,
+  "answer": "```python\ndef solve(data):\n    n = len(data)\n    d = sum(data[0]) if n else 0\n    if d == 0:\n        return []\n\n    # Work on a mutable copy\n    mat = [row[:] for row in data]\n    result = []\n\n    for _ in range(d):\n        # Build bipartite graph: edge i->j if mat[i][j] > 0\n        # Use Kuhn's algorithm to find a perfect matching.\n        # To get lexicographically smallest destination vector,\n        # we greedily fix row 0, then row 1, etc.\n        # We attempt for each row i, try outputs j in increasing order,\n        # check if there's a perfect matching with row i assigned to j\n        # given already-fixed rows 0..i-1.\n\n        # matching: match_r[j] = row assigned to output j (or -1)\n        match_r = [-1] * n\n\n        def try_kuhn_row(r, visited):\n            for c in range(n):\n                if mat[r][c] > 0 and not visited[c]:\n                    visited[c] = True\n                    if match_r[c] == -1 or try_kuhn_row(match_r[c], visited):\n                        match_r[c] = r\n                        return True\n            return False\n\n        # First find any perfect matching\n        for r in range(n):\n            visited = [False] * n\n            try_kuhn_row(r, visited)\n\n        # Now greedily fix rows for lexicographic minimality.\n        # We fix rows in order 0..n-1. For each row i, try candidates j\n        # in increasing order such that mat[i][j] > 0 and j not already\n        # taken by fixed rows < i. Check if perfect matching exists\n        # completing this partial assignment.\n        fixed = [-1] * n  # fixed[i] = output for row i\n        used_out = [False] * n\n\n        def can_complete(row_idx, forbidden_out):\n            # Check if rows row_idx..n-1 can be matched to remaining outputs\n            # using augmenting paths, starting from current matching\n            # We rebuild matching for rows >= row_idx.\n            mr = [-1] * n  # output -> row\n            for r in range(row_idx, n):\n                vis = [False] * n\n                if not kuhn2(r, vis, mr, row_idx, forbidden_out):\n                    return False\n            return True\n\n        def kuhn2(r, vis, mr, row_idx, forbidden_out):\n            for c in range(n):\n                if mat[r][c] > 0 and not forbidden_out[c] and not vis[c]:\n                    vis[c] = True\n                    if mr[c] == -1 or kuhn2(mr[c], vis, mr, row_idx, forbidden_out):\n                        mr[c] = r\n                        return True\n            return False\n\n        assignments = [-1] * n\n        forbidden = [False] * n\n\n        for i in range(n):\n            for j in range(n):\n                if mat[i][j] > 0 and not forbidden[j]:\n                    forbidden[j] = True\n                    if can_complete(i + 1, forbidden):\n                        assignments[i] = j\n                        break\n                    forbidden[j] = False\n            # Note: if no j found, shouldn't happen (perfect matching exists)\n\n        # Subtract\n        for i in range(n):\n            mat[i][assignments[i]] -= 1\n\n        result.append(assignments)\n\n    return result\n```"
+}

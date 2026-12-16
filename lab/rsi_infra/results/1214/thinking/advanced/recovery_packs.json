@@ -1,0 +1,21 @@
+{
+  "slug": "recovery_packs",
+  "started_utc": "2026-12-16T04:22:07.701+00:00",
+  "seconds": 455.911,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 451,
+    "completion_tokens": 16384,
+    "total_tokens": 16835,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 16384
+    }
+  },
+  "reasoning_present": true,
+  "answer": ""
+}

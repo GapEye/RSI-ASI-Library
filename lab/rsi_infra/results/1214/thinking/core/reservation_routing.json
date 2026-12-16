@@ -1,0 +1,20 @@
+{
+  "slug": "reservation_routing",
+  "started_utc": "2026-12-16T04:06:48.070+00:00",
+  "seconds": 72.677,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 441,
+    "completion_tokens": 1850,
+    "total_tokens": 2291,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1555
+    }
+  },
+  "reasoning_present": true,
+  "answer": "```python\nimport heapq\n\n\ndef solve(data):\n    n = data[\"n\"]\n    source = data[\"source\"]\n    start_time = data[\"start\"]\n    links = data[\"links\"]\n\n    graph = [[] for _ in range(n)]\n\n    for u, v, period, phase, window, duration in links:\n        if duration > window:\n            continue\n        latest_offset = window - duration\n        graph[u].append((v, period, phase, latest_offset, duration))\n\n    dist = [None] * n\n    dist[source] = start_time\n    heap = [(start_time, source)]\n\n    while heap:\n        current_time, u = heapq.heappop(heap)\n\n        if dist[u] != current_time:\n            continue\n\n        for v, period, phase, latest_offset, duration in graph[u]:\n            if current_time <= phase:\n                departure = phase\n            else:\n                k = (current_time - phase) // period\n                window_start = phase + k * period\n\n                if current_time <= window_start + latest_offset:\n                    departure = current_time\n                else:\n                    departure = window_start + period\n\n            arrival = departure + duration\n\n            if dist[v] is None or arrival < dist[v]:\n                dist[v] = arrival\n                heapq.heappush(heap, (arrival, v))\n\n    return [-1 if value is None else value for value in dist]\n```"
+}

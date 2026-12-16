@@ -1,0 +1,21 @@
+{
+  "slug": "snapshot_reads",
+  "started_utc": "2026-12-16T04:23:59.834+00:00",
+  "seconds": 23.039,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 399,
+    "completion_tokens": 654,
+    "total_tokens": 1053,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "reasoning_present": false,
+  "answer": "```python\ndef solve(data):\n    versions = data.get(\"versions\", [])\n    reads = data.get(\"reads\", [])\n    n = len(versions)\n\n    # Each version: list of (start, end, label) segments in sorted order,\n    # covering everything ever written (holes are explicit None labels).\n    # We keep only explicit segments; gaps between them are implicit holes.\n    segs = []\n    for op in versions:\n        parent, start, end, label = op\n        if parent == -1:\n            base = []\n        else:\n            base = segs[parent]\n        if start >= end:\n            segs.append(base)\n            continue\n        # Build new segment list: cut base at start and end, insert [start,end,label]\n        result = []\n        inserted = False\n        for (s, e, lab) in base:\n            if e <= start:\n                result.append((s, e, lab))\n            elif s >= end:\n                if not inserted:\n                    if label is not None:\n                        result.append((start, end, label))\n                    inserted = True\n                result.append((s, e, lab))\n            else:\n                # overlap\n                if s < start:\n                    result.append((s, start, lab))\n                if not inserted:\n                    if label is not None:\n                        result.append((start, end, label))\n                    inserted = True\n                if e > end:\n                    result.append((end, e, lab))\n        if not inserted and label is not None:\n            result.append((start, end, label))\n        result.sort(key=lambda x: x[0])\n        segs.append(result)\n\n    def get_segs(v):\n        if v == -1:\n            return []\n        return segs[v]\n\n    outputs = []\n    for (v, qs, qe) in reads:\n        if qs >= qe:\n            outputs.append([])\n            continue\n        sv = get_segs(v)\n        # Emit pieces within [qs, qe), including implicit holes.\n        pieces = []  # (start, end, label)\n        pos = qs\n        for (s, e, lab) in sv:\n            if e <= qs:\n                continue\n            if s >= qe:\n                break\n            a = max(s, qs)\n            b = min(e, qe)\n            if a > pos:\n                pieces.append((pos, a, None))\n            pieces.append((a, b, lab))\n            pos = b\n        if pos < qe:\n            pieces.append((pos, qe, None))\n        # Merge adjacent equal labels\n        merged = []\n        for (a, b, lab) in pieces:\n            if a >= b:\n                continue\n            if merged and merged[-1][2] == lab and merged[-1][1] == a:\n                merged[-1] = (merged[-1][0], b, lab)\n            else:\n                merged.append((a, b, lab))\n        outputs.append([[a, b, lab] for (a, b, lab) in merged])\n    return outputs\n```"
+}

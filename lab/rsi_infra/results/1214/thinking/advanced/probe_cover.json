@@ -1,0 +1,21 @@
+{
+  "slug": "probe_cover",
+  "started_utc": "2026-12-16T04:17:58.902+00:00",
+  "seconds": 612.209,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "length",
+  "usage": {
+    "prompt_tokens": 466,
+    "completion_tokens": 16384,
+    "total_tokens": 16850,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 16384
+    }
+  },
+  "reasoning_present": true,
+  "answer": ""
+}

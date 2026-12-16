@@ -12,6 +12,10 @@ A repeatable Python coding benchmark for model-training infrastructure. Each mod
 
 This tests code generation for simulated infrastructure problems. It does not exercise real accelerator kernels, distributed deployments, multi-file repository changes, or a training loop in which a model improves itself.
 
+## First run
+
+On the four-Spark deployment, DeepSeek-V4.1-Flash-1214 solved 21 of 25 exact tasks with thinking enabled and the same number with thinking disabled. The failures differed. Direct mode used 78.5% fewer completion tokens and delivered 32 feasible plans. High reasoning exhausted the token allowance on every optimization task. [Results, limits and all 60 responses](results/1214/README.md).
+
 ## Run from the repository root
 
 Use Linux with a merged `/usr`, system Python 3.11+ at `/usr/bin/python3`, and Bubblewrap with working unprivileged user namespaces and `--disable-userns`. The reference controller used Python 3.14.4 and Bubblewrap 0.11.1. All Python code uses the standard library. Use the same controller and Python version for comparison, especially for timing-sensitive programs.
@@ -26,7 +30,7 @@ The tests include small independent enumerations, alternative implementations, m
 
 ### Capricorn
 
-The default endpoint is the local SSH forward at `http://127.0.0.1:8888/v1`. The client checks the model ID before submitting requests. Each command uses a fresh output directory. Full runs use `--track all`. Select `core`, `stretch`, `optimize` or `advanced` (stretch plus optimization) for a subset.
+The default endpoint is the local SSH forward at `http://127.0.0.1:8888/v1`. The client checks the model ID before submitting requests. Each command uses a fresh output directory. The default `--track all` runs all 30 tasks. Select `core`, `stretch`, `optimize` or `advanced` (stretch plus optimization) for a subset.
 
 ```sh
 D=lab/rsi_infra/runs

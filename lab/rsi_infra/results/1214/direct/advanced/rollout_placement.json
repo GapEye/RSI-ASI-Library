@@ -1,0 +1,21 @@
+{
+  "slug": "rollout_placement",
+  "started_utc": "2026-12-16T04:30:15.140+00:00",
+  "seconds": 17.923,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 720,
+    "completion_tokens": 839,
+    "total_tokens": 1559,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "reasoning_present": false,
+  "answer": "```python\nimport math\n\ndef solve(data):\n    W = data[\"workers\"]\n    C = data[\"capacity\"]\n    H = data[\"launch\"]\n    P = data[\"prefix\"]\n    jobs = data[\"jobs\"]\n    n = len(jobs)\n\n    if n == 0:\n        return [[] for _ in range(W)]\n\n    # Group jobs by prompt\n    prompt_jobs = {}\n    for i, (p, length) in enumerate(jobs):\n        prompt_jobs.setdefault(p, []).append((i, length))\n\n    # Decide for each prompt: pack all into one microbatch (if fits), or split.\n    # Also handle single jobs.\n    microbatches = []\n\n    def add_batch(items):\n        # items: list of (idx, len, p)\n        if not items:\n            return\n        ps = set(p for _, _, p in items)\n        occ = sum(P[p] for p in ps) + len(items) * max(l for _, l, _ in items)\n        if occ <= C:\n            microbatches.append([i for i, _, _ in items])\n            return True\n        return False\n\n    for p, jlist in prompt_jobs.items():\n        if len(jlist) == 1:\n            idx, length = jlist[0]\n            microbatches.append([idx])\n            continue\n        # Try pack all together\n        maxlen = max(l for _, l in jlist)\n        occ = P[p] + len(jlist) * maxlen\n        if occ <= C:\n            microbatches.append([i for i, _ in jlist])\n        else:\n            # Split: group to minimize batches. Simple approach:\n            # sort by length descending, greedy pack into batches where\n            # occupancy = P[p] + count*maxlen <= C.\n            sorted_j = sorted(jlist, key=lambda x: -x[1])\n            # We want to partition into minimum number of groups, where each\n            # group occupancy <= C. Since single prompt, occ = P[p] + k*maxlen.\n            # For a group, maxlen is max of lengths. Sort descending, greedy\n            # add to current group while fit.\n            # But grouping large with large reduces maxlen padding waste.\n            groups = []\n            cur = []\n            cur_max = 0\n            for idx, length in sorted_j:\n                new_max = max(cur_max, length)\n                new_occ = P[p] + (len(cur) + 1) * new_max\n                if new_occ <= C:\n                    cur.append((idx, length))\n                    cur_max = new_max\n                else:\n                    if cur:\n                        groups.append(cur)\n                    cur = [(idx, length)]\n                    cur_max = length\n            if cur:\n                groups.append(cur)\n            for g in groups:\n                microbatches.append([i for i, _ in g])\n\n    # Now we have a list of microbatches. Each has a time:\n    # H + sum(P[distinct p]) + count * maxlen\n    batch_info = []\n    for b in microbatches:\n        ps = set(jobs[i][0] for i in b)\n        maxlen = max(jobs[i][1] for i in b)\n        occ = sum(P[p] for p in ps) + len(b) * maxlen\n        batch_info.append((H + occ, b))\n\n    # Sort descending by time for LPT (Longest Processing Time first)\n    batch_info.sort(key=lambda x: -x[0])\n\n    # Assign to workers using LPT\n    worker_times = [0] * W\n    worker_batches = [[] for _ in range(W)]\n\n    for t, b in batch_info:\n        # pick worker with minimum load\n        w = min(range(W), key=lambda x: worker_times[x])\n        worker_times[w] += t\n        worker_batches[w].append(b)\n\n    return worker_batches\n```"
+}

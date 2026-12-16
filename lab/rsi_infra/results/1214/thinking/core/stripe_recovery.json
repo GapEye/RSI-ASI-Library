@@ -1,0 +1,20 @@
+{
+  "slug": "stripe_recovery",
+  "started_utc": "2026-12-16T04:07:54.962+00:00",
+  "seconds": 50.559,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 340,
+    "completion_tokens": 1437,
+    "total_tokens": 1777,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1063
+    }
+  },
+  "reasoning_present": true,
+  "answer": "```python\ndef solve(data):\n    P = 257\n    n = data[\"n\"]\n    rows = data[\"rows\"]\n    m = len(rows)\n\n    mat = [[value % P for value in row] for row in rows]\n\n    rank = 0\n    pivot_cols = []\n\n    for col in range(n):\n        pivot = -1\n        for r in range(rank, m):\n            if mat[r][col] % P != 0:\n                pivot = r\n                break\n\n        if pivot == -1:\n            continue\n\n        mat[rank], mat[pivot] = mat[pivot], mat[rank]\n\n        inv = pow(mat[rank][col], P - 2, P)\n        mat[rank] = [(v * inv) % P for v in mat[rank]]\n\n        for r in range(m):\n            if r == rank:\n                continue\n            factor = mat[r][col] % P\n            if factor:\n                mat[r] = [\n                    (mat[r][c] - factor * mat[rank][c]) % P\n                    for c in range(n + 1)\n                ]\n\n        pivot_cols.append(col)\n        rank += 1\n\n    for r in range(m):\n        if all(mat[r][c] == 0 for c in range(n)) and mat[r][n] != 0:\n            return \"corrupt\"\n\n    result = [None] * n\n\n    for r, pivot_col in enumerate(pivot_cols):\n        fixed = True\n        for c in range(n):\n            if c != pivot_col and mat[r][c] != 0:\n                fixed = False\n                break\n        if fixed:\n            result[pivot_col] = mat[r][n]\n\n    return result\n```"
+}

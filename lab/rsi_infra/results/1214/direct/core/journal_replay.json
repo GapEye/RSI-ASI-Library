@@ -1,0 +1,21 @@
+{
+  "slug": "journal_replay",
+  "started_utc": "2026-12-16T04:23:49.894+00:00",
+  "seconds": 9.939,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 414,
+    "completion_tokens": 331,
+    "total_tokens": 745,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "reasoning_present": false,
+  "answer": "```python\ndef solve(data):\n    # Step 1: Recover the durable log\n    durable = []\n    buffer = []\n    for event in data:\n        kind = event[0]\n        if kind == \"flush\":\n            durable.extend(buffer)\n            buffer = []\n        elif kind == \"crash\":\n            buffer = []\n        else:\n            buffer.append(event)\n\n    # Step 2: Replay durable records\n    store = {}\n    txs = {}  # id -> dict of staged ops (key -> value or sentinel for erase)\n    ERASE = object()\n\n    for record in durable:\n        kind = record[0]\n        if kind == \"begin\":\n            tid = record[1]\n            txs[tid] = {}\n        elif kind == \"put\":\n            tid, key, value = record[1], record[2], record[3]\n            if tid in txs:\n                txs[tid][key] = value\n        elif kind == \"erase\":\n            tid, key = record[1], record[2]\n            if tid in txs:\n                txs[tid][key] = ERASE\n        elif kind == \"commit\":\n            tid = record[1]\n            if tid in txs:\n                staged = txs.pop(tid)\n                for k, v in staged.items():\n                    if v is ERASE:\n                        store.pop(k, None)\n                    else:\n                        store[k] = v\n        elif kind == \"abort\":\n            tid = record[1]\n            txs.pop(tid, None)\n\n    return store\n```"
+}

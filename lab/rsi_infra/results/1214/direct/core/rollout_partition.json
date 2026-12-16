@@ -1,0 +1,21 @@
+{
+  "slug": "rollout_partition",
+  "started_utc": "2026-12-16T04:23:30.673+00:00",
+  "seconds": 46.46,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 421,
+    "completion_tokens": 1011,
+    "total_tokens": 1432,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "reasoning_present": false,
+  "answer": "```python\ndef solve(data):\n    lengths = data[\"lengths\"]\n    k = data[\"ranks\"]\n    q = data[\"quantum\"]\n    n = len(lengths)\n\n    # cost[i][j] for batch lengths[i:j] (i < j)\n    # padded max rounded up to multiple of q, times size, squared\n    cost = [[0] * (n + 1) for _ in range(n)]\n    for i in range(n):\n        mx = 0\n        for j in range(i + 1, n + 1):\n            if lengths[j - 1] > mx:\n                mx = lengths[j - 1]\n            padded = ((mx + q - 1) // q) * q\n            cost[i][j] = (j - i) * padded * padded\n\n    INF = float('inf')\n\n    # Binary search for minimal possible maximum work\n    def feasible(limit):\n        # dp over ranks placed\n        # reachable set of positions after r ranks\n        reach = [False] * (n + 1)\n        reach[0] = True\n        for r in range(k):\n            new_reach = [False] * (n + 1)\n            max_pos = n - (k - r - 1)  # need at least remaining items\n            for i in range(n + 1):\n                if not reach[i]:\n                    continue\n                # j must leave at least k-r-1 items\n                jmax = n - (k - r - 1)\n                for j in range(i + 1, min(jmax, n) + 1):\n                    if cost[i][j] <= limit:\n                        new_reach[j] = True\n            reach = new_reach\n        return reach[n]\n\n    lo = 0\n    hi = cost[0][n] if n > 0 else 0\n    # upper bound: worst case whole array as one batch (but k>=1)\n    # max possible cost is n * (max padded)^2\n    mx = max(lengths)\n    padded_max = ((mx + q - 1) // q) * q\n    hi = n * padded_max * padded_max\n\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if feasible(mid):\n            hi = mid\n        else:\n            lo = mid + 1\n    min_max = lo\n\n    # Now minimize total work subject to each batch cost <= min_max\n    # dp[r][i] = (min_total, best_cuts_tuple) for placing r ranks covering first i items\n    # We need lexicographically smallest cuts list.\n    # Cuts are positions after each rank except last.\n    # To get lexicographically smallest, among equal (max fixed, total), choose smaller first cut, etc.\n    # Process ranks left to right, compare cut sequences.\n\n    # dp over (r, j): best (total, cuts_tuple)\n    # r from 0..k, j position\n    dp = [None] * (n + 1)\n    dp[0] = (0, ())\n    for r in range(k):\n        new_dp = [None] * (n + 1)\n        # j must be >= r+1 and <= n - (k-r-1)\n        jmin = r + 1\n        jmax = n - (k - r - 1)\n        for i in range(r, n + 1):\n            cur = dp[i]\n            if cur is None:\n                continue\n            cur_total, cur_cuts = cur\n            # next j\n            jlimit = n - (k - r - 1)\n            # leave at least one item per remaining rank\n            max_j = n - (k - r - 1)\n            for j in range(i + 1, max_j + 1):\n                c = cost[i][j]\n                if c > min_max:\n                    break  # cost increases with j? Not necessarily monotonic because padded length non-decreasing and size increases -> actually cost is non-decreasing in j for fixed i. Yes: padded non-decreasing, size increases => product non-decreasing.\n                nt = cur_total + c\n                if r < k - 1:\n                    nc = cur_cuts + (j,)\n                else:\n                    nc = cur_cuts\n                existing = new_dp[j]\n                if existing is None or nt < existing[0] or (nt == existing[0] and nc < existing[1]):\n                    new_dp[j] = (nt, nc)\n        dp = new_dp\n\n    total_work, cuts = dp[n]\n    return [min_max, total_work, list(cuts)]\n```"
+}

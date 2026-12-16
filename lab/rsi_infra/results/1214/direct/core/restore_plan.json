@@ -1,0 +1,21 @@
+{
+  "slug": "restore_plan",
+  "started_utc": "2026-12-16T04:23:57.782+00:00",
+  "seconds": 17.993,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "returned_model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 317,
+    "completion_tokens": 456,
+    "total_tokens": 773,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "reasoning_present": false,
+  "answer": "```python\ndef solve(data):\n    cost = data[\"cost\"]\n    layers = data[\"layers\"]\n    n = len(layers)\n    m = len(cost)\n\n    # Precompute each recipe's bitmask and deduplicated mask.\n    recipe_masks = []\n    for layer in layers:\n        layer_masks = []\n        for recipe in layer:\n            mask = 0\n            for obj in recipe:\n                mask |= 1 << obj\n            layer_masks.append(mask)\n        recipe_masks.append(layer_masks)\n\n    # Total cost of every mask.\n    size = 1 << m\n    mask_cost = [0] * size\n    for mask in range(1, size):\n        lsb = mask & -mask\n        bit = lsb.bit_length() - 1\n        mask_cost[mask] = mask_cost[mask ^ lsb] + cost[bit]\n\n    # DP over layers: for each reachable union mask, store the best\n    # (total cost, choice tuple) — but cost is determined solely by mask,\n    # so we only need the lexicographically smallest choice prefix per mask.\n    # State: dict mask -> tuple of recipe indices (best lexicographically).\n    states = {0: ()}\n\n    for i in range(n):\n        options = recipe_masks[i]\n        new_states = {}\n        for mask, prefix in states.items():\n            for ri, rmask in enumerate(options):\n                nm = mask | rmask\n                candidate = prefix + (ri,)\n                if nm not in new_states or candidate < new_states[nm]:\n                    new_states[nm] = candidate\n        states = new_states\n\n    best_mask = None\n    best_choice = None\n    best_cost = None\n    for mask, choice in states.items():\n        c = mask_cost[mask]\n        if best_cost is None or c < best_cost or (c == best_cost and choice < best_choice):\n            best_cost = c\n            best_mask = mask\n            best_choice = choice\n\n    return {\"bytes\": best_cost, \"choice\": list(best_choice)}\n```"
+}

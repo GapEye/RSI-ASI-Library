@@ -1,0 +1,20 @@
+{
+  "slug": "restore_plan",
+  "started_utc": "2026-12-16T04:08:06.692+00:00",
+  "seconds": 510.858,
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 343,
+    "completion_tokens": 10251,
+    "total_tokens": 10594,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9484
+    }
+  },
+  "reasoning_present": true,
+  "answer": "```python\ndef solve(data):\n    raw_costs = data[\"cost\"]\n    layers = data[\"layers\"]\n\n    used_ids = set()\n    for layer in layers:\n        for recipe in layer:\n            used_ids.update(recipe)\n\n    ids = sorted(used_ids)\n    index_of = {obj_id: i for i, obj_id in enumerate(ids)}\n    object_costs = [raw_costs[obj_id] for obj_id in ids]\n    n = len(ids)\n\n    layer_masks = []\n    for layer in layers:\n        masks = []\n        for recipe in layer:\n            mask = 0\n            for obj_id in recipe:\n                mask |= 1 << index_of[obj_id]\n            masks.append(mask)\n        layer_masks.append(masks)\n\n    num_subsets = 1 << n\n    all_subsets = (1 << num_subsets) - 1\n    cache = {}\n\n    def containing(mask):\n        cached = cache.get(mask)\n        if cached is not None:\n            return cached\n\n        bits = 1\n        bit = 1\n        for _ in range(n):\n            if mask & bit:\n                bits <<= bit\n            else:\n                bits |= bits << bit\n            bit <<= 1\n\n        cache[mask] = bits\n        return bits\n\n    layer_feasible = []\n    for masks in layer_masks:\n        feasible = 0\n        for mask in set(masks):\n            if mask == 0:\n                feasible = all_subsets\n                break\n            feasible |= containing(mask)\n            if feasible == all_subsets:\n                break\n        layer_feasible.append(feasible)\n\n    layer_count = len(layers)\n    suffix_feasible = [0] * (layer_count + 1)\n    suffix_feasible[layer_count] = all_subsets\n    for i in range(layer_count - 1, -1, -1):\n        suffix_feasible[i] = suffix_feasible[i + 1] & layer_feasible[i]\n\n    subset_cost = [0]\n    for cost in object_costs:\n        subset_cost += [value + cost for value in subset_cost]\n\n    feasible_bytes = suffix_feasible[0].to_bytes(\n        (num_subsets + 7) // 8, \"little\"\n    )\n\n    minimum = None\n    for subset, cost in enumerate(subset_cost):\n        if feasible_bytes[subset >> 3] & (1 << (subset & 7)):\n            if minimum is None or cost < minimum:\n                minimum = cost\n                if minimum == 0:\n                    break\n\n    byte_count = (num_subsets + 7) // 8\n    budget_array = bytearray(byte_count)\n    for subset, cost in enumerate(subset_cost):\n        if cost <= minimum:\n            budget_array[subset >> 3] |= 1 << (subset & 7)\n    budget_bits = int.from_bytes(budget_array, \"little\")\n\n    allowed = [\n        suffix_feasible[i] & budget_bits\n        for i in range(layer_count + 1)\n    ]\n\n    choice = []\n    current_mask = 0\n\n    for i, masks in enumerate(layer_masks):\n        remaining_allowed = allowed[i + 1]\n        for recipe_index, mask in enumerate(masks):\n            candidate_mask = current_mask | mask\n            if remaining_allowed & containing(candidate_mask):\n                choice.append(recipe_index)\n                current_mask = candidate_mask\n                break\n\n    return {\"bytes\": minimum, \"choice\": choice}\n```"
+}
